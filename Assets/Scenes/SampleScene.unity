@@ -544,7 +544,6 @@ MonoBehaviour:
     south: 0
     west: 0
   allPossibleTiles: []
-  POITiles: []
   gridSize: 10
 --- !u!114 &945633448
 MonoBehaviour:
