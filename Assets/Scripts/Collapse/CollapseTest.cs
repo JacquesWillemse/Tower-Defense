@@ -70,6 +70,12 @@ public class CollapseTest : MonoBehaviour
     RoadPath craterTwoPath;
     RoadPath craterThreePath;
 
+    Direction craterEntranceDirection;
+    Direction craterOneEntranceDirection;
+    Direction craterTwoEntranceDirection;
+    Direction craterThreeEntranceDirection;
+    int currentCrater = 1;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -158,31 +164,10 @@ public class CollapseTest : MonoBehaviour
 
         InitialiseRoadPaths();
         PopulateTempGrid();
-        GenerateRoadPath(craterOnePath);
-        GenerateRoadPath(craterTwoPath);
-        GenerateRoadPath(craterThreePath);
 
-        AssignRoadTiles(craterOnePath);
-        AssignRoadTiles(craterTwoPath);
-        AssignRoadTiles(craterThreePath);
-
-        //Debug.Log("Crater One first: " + craterOnePath.roadGridCoordinates[0]);
-        //Debug.Log("Crater One last: " + craterOnePath.roadGridCoordinates.Last());
-        //foreach (Vector2Int roadPosition in craterOnePath.roadGridCoordinates)
-        //{
-        //    List<Direction> neighbours = ListAllRoadNeighbour(roadPosition, craterOnePath);
-
-        //    Debug.Log("Crater One | Position: " + roadPosition +
-        //              " | Connections: " + string.Join(", ", neighbours));
-        //}
-
-
-        //List<Direction> test = new List<Direction>();
-        //test.Add(Direction.south);
-        //test.Add(Direction.west);
-        //TileType tileType = FindViableRoadTilesInList(test);
-        //Debug.Log(" Directions: " + tileType.north + "  " + tileType.east
-        //     + "  " + tileType.south + "  " + tileType.west);
+        GenerateRoadPath(craterOnePath, craterOneGridCoordinates, craterOneTowerConnection, CraterID.CraterOne);
+        //GenerateRoadPath(craterTwoPath, craterTwoGridCoordinates, craterTwoTowerConnection, CraterID.CraterTwo);
+        //GenerateRoadPath(craterThreePath, craterThreeGridCoordinates, craterThreeTowerConnection, CraterID.CraterThree);
 
 
         while (!generationComplete && !contradictionFound)
@@ -568,8 +553,35 @@ public class CollapseTest : MonoBehaviour
                 default:
                     break;
             }
+
             grid[POECoordinates[0], POECoordinates[1]].possibleTiles.Clear();
-            grid[POECoordinates[0], POECoordinates[1]].possibleTiles.Add(Crater);
+            TileType craterTile = RandomCraterRotation(out craterEntranceDirection);
+
+            switch (currentCrater)
+            {
+                case 1: //Crater One
+                    craterOneEntranceDirection = craterEntranceDirection;
+                    Debug.Log(craterOneEntranceDirection);
+                    currentCrater++;
+                    break;
+                case 2: // Crater Two
+                    craterTwoEntranceDirection = craterEntranceDirection;
+                    Debug.Log(craterTwoEntranceDirection);
+                    currentCrater++;
+                    break;
+                case 3: // Crater Three
+                    craterThreeEntranceDirection = craterEntranceDirection;
+                    Debug.Log(craterThreeEntranceDirection);
+                    break;
+                default:
+                    craterOneEntranceDirection = craterEntranceDirection;
+                    break;
+            }
+
+
+
+
+            grid[POECoordinates[0], POECoordinates[1]].possibleTiles.Add(craterTile);
             grid[POECoordinates[0], POECoordinates[1]].collapsed = true;
             collapseQueue.Enqueue(grid[POECoordinates[0], POECoordinates[1]]);
         }
@@ -630,9 +642,10 @@ public class CollapseTest : MonoBehaviour
             default:
                 break;
         }
-        craterOneTowerConnection = CalculateEndPointLocation(towerGridCoordinates.x,towerGridCoordinates.y,towerDirection,CraterID.CraterOne);
-        craterTwoTowerConnection = CalculateEndPointLocation(towerGridCoordinates.x,towerGridCoordinates.y,towerDirection,CraterID.CraterTwo);
-        craterThreeTowerConnection = CalculateEndPointLocation(towerGridCoordinates.x,towerGridCoordinates.y,towerDirection,CraterID.CraterThree);
+
+        craterOneTowerConnection = CalculateEndPointLocation(towerGridCoordinates.x,towerGridCoordinates.y, towerDirection, CraterID.CraterOne);
+        craterTwoTowerConnection = CalculateEndPointLocation(towerGridCoordinates.x,towerGridCoordinates.y, towerDirection, CraterID.CraterTwo);
+        craterThreeTowerConnection = CalculateEndPointLocation(towerGridCoordinates.x,towerGridCoordinates.y, towerDirection, CraterID.CraterThree);
         //Debug.Log("Tower: {towerGridCoordinates}");
         //Debug.Log("Crater One: {craterOneGridCoordinates}");
         //Debug.Log("Crater One Connection: {craterOneTowerConnection}");
@@ -640,6 +653,37 @@ public class CollapseTest : MonoBehaviour
         //Debug.Log("Crater Two Connection: {craterTwoTowerConnection}");
         //Debug.Log("Crater Three: {craterThreeGridCoordinates}");
         //Debug.Log("Crater Three Connection: {craterThreeTowerConnection}");
+    }
+
+    public TileType RandomCraterRotation(out Direction entranceDirection)
+    {
+        int CraterRotationVal = UnityEngine.Random.Range(1, 5);
+        switch (CraterRotationVal)
+        {
+            case 1: //0
+                Crater = ReCalculateRotation(OldCrater, rotationNorth);
+                entranceDirection = Direction.west;
+                break;
+            case 2: // 90
+                Crater = ReCalculateRotation(OldCrater, rotationEast);
+                entranceDirection = Direction.north;
+                break;
+            case 3: // 180
+                Crater = ReCalculateRotation(OldCrater, rotationSouth);
+                entranceDirection = Direction.east;
+                break;
+            case 4: // 270
+                Crater = ReCalculateRotation(OldCrater, rotationWest);
+                entranceDirection = Direction.south;
+                break;
+            default:
+                Crater = ReCalculateRotation(OldCrater, rotationEast);
+                entranceDirection = Direction.west;
+                break;
+        }
+
+        return Crater;
+
     }
 
     public Vector2Int CalculateEndPointLocation(int x, int y, Direction towerDirection, CraterID craterId)
@@ -657,7 +701,7 @@ public class CollapseTest : MonoBehaviour
                         towerConnectionLocation = new Vector2Int(x + 1, y);
                         break;
                     case CraterID.CraterThree:
-                        towerConnectionLocation = new Vector2Int(x, y + 1);
+                        towerConnectionLocation = new Vector2Int(x, y - 1);
                         break;
                     default:
                         break;
@@ -790,79 +834,6 @@ public class CollapseTest : MonoBehaviour
         tempGrid[craterTwoGridCoordinates.x, craterTwoGridCoordinates.y] = RoadCellOccupations.POI;
         tempGrid[craterThreeGridCoordinates.x, craterThreeGridCoordinates.y] = RoadCellOccupations.POI;
         tempGrid[towerGridCoordinates.x, towerGridCoordinates.y] = RoadCellOccupations.POI;
-        tempGrid[craterOnePath.towerConnectionLocation.x, craterOnePath.towerConnectionLocation.y] = RoadCellOccupations.Reserved;
-        tempGrid[craterTwoPath.towerConnectionLocation.x, craterTwoPath.towerConnectionLocation.y] = RoadCellOccupations.Reserved;
-        tempGrid[craterThreePath.towerConnectionLocation.x, craterThreePath.towerConnectionLocation.y] = RoadCellOccupations.Reserved;
-    }
-
-    public bool CanTraverse(Vector2Int coordiante, RoadPath roadPath)
-    {
-        if((coordiante.x < tempGrid.GetLength(0) && coordiante.y < tempGrid.GetLength(1)) && (coordiante.x > -1 && coordiante.y > -1))
-        {
-
-            RoadCellOccupations occupation = tempGrid[coordiante.x, coordiante.y];
-
-            if (occupation == RoadCellOccupations.Empty)
-            {
-                return true;
-            }
-
-            if (occupation == RoadCellOccupations.Reserved &&
-                coordiante == roadPath.towerConnectionLocation)
-            {
-                return true;
-            }
-
-            return false;
-        }
-        else
-        {
-            return false;
-        }
-    }
-
-    public List<Vector2Int> RoadExtendOptions(Vector2Int lastAddedPath, RoadPath roadPath)
-    {
-        List<Vector2Int> validPathOptions = new List<Vector2Int>();
-        Vector2Int candidateTile = new Vector2Int();
-        if (lastAddedPath.x + 1 < tempGrid.GetLength(0))
-        {
-            candidateTile.x = lastAddedPath.x + 1;
-            candidateTile.y = lastAddedPath.y;
-            if(CanTraverse(candidateTile, roadPath))
-            {
-                validPathOptions.Add(candidateTile);
-            }
-        }
-        if (lastAddedPath.x - 1 > -1)
-        {
-            candidateTile.x = lastAddedPath.x - 1;
-            candidateTile.y = lastAddedPath.y;
-            if (CanTraverse(candidateTile, roadPath))
-            {
-                validPathOptions.Add(candidateTile);
-            }
-        }
-
-        if (lastAddedPath.y + 1 < tempGrid.GetLength(1))
-        {
-            candidateTile.x = lastAddedPath.x;
-            candidateTile.y = lastAddedPath.y + 1;
-            if (CanTraverse(candidateTile, roadPath))
-            {
-                validPathOptions.Add(candidateTile);
-            }
-        }
-        if (lastAddedPath.y - 1 > -1)
-        {
-            candidateTile.x = lastAddedPath.x;
-            candidateTile.y = lastAddedPath.y - 1;
-            if (CanTraverse(candidateTile, roadPath))
-            {
-                validPathOptions.Add(candidateTile);
-            }
-        }
-        return validPathOptions;
     }
 
     //Calculates the H cost by not allowind diagonal movement, instead having to always count along 1 axis at a time
@@ -874,29 +845,93 @@ public class CollapseTest : MonoBehaviour
         return distanceDifference;
     }
 
-
-    public void GenerateRoadPath(RoadPath roadpath)
+    public int CalculateGCost(Vector2Int currentNodePos, Vector2Int startNodePos)
     {
-        List<PathfindingNode> openList;
-        List<PathfindingNode> closedList;
-        roadpath.roadGridCoordinates.Clear();
+        int distanceDifference;
+        distanceDifference = Mathf.Abs(currentNodePos.x - startNodePos.x);
+        distanceDifference += Mathf.Abs(currentNodePos.y - startNodePos.y);
+        return distanceDifference;
+    }
 
-        openList = new List<PathfindingNode>();
-        closedList = new List<PathfindingNode>();
+    public void GenerateRoadPath(RoadPath roadPath, Vector2Int startPoint, Vector2Int endPoint, CraterID craterID)
+    {
+        Direction craterDirection = Direction.east;
+        switch (craterID)
+        {
+            case CraterID.CraterOne:
+                craterDirection = craterOneEntranceDirection;
+                break;
+            case CraterID.CraterTwo:
+                craterDirection = craterTwoEntranceDirection;
+                break;
+            case CraterID.CraterThree:
+                craterDirection = craterThreeEntranceDirection;
+                break;
+            default:
+                break;
+        }
 
-        bool viablePathFound = false;
+        //Find Starting Coordinate
+        Vector2Int addedTile = new Vector2Int();
+        switch (craterDirection)
+        {
+            case Direction.east:
+                if (startPoint.x + 1 < gridSize)
+                {
+                    addedTile.x = startPoint.x + 1;
+                    addedTile.y = startPoint.y;
+                    roadPath.roadGridCoordinates.Add(addedTile);
+                }
+                break;
+            case Direction.west:
+                if (startPoint.x - 1 > -1)
+                {
+                    addedTile.x = startPoint.x - 1;
+                    addedTile.y = startPoint.y;
+                    roadPath.roadGridCoordinates.Add(addedTile);
+                }
+                break;
+            case Direction.north:
+                if (startPoint.y - 1 > -1)
+                {
+                    addedTile.x = startPoint.x;
+                    addedTile.y = startPoint.y - 1;
+                    roadPath.roadGridCoordinates.Add(addedTile);
+                }
+                break;
+            case Direction.south:
+                if (startPoint.y + 1 < gridSize)
+                {
+                    addedTile.x = startPoint.x;
+                    addedTile.y = startPoint.y + 1;
+                    roadPath.roadGridCoordinates.Add(addedTile);
+                }
+                break;
+            default:
+                break;
+        }
 
-        PathfindingNode pathfindingNode = new PathfindingNode();
-        pathfindingNode.currentGridPos = roadpath.parentCraterLocation;
-        pathfindingNode.parentNode = null;
-        pathfindingNode.gCost = 0;
-        pathfindingNode.hCost = CalculateHCost(pathfindingNode.currentGridPos, roadpath.towerConnectionLocation);
-        pathfindingNode.fCost = pathfindingNode.gCost + pathfindingNode.hCost;
-        openList.Add(pathfindingNode);
+        //open list is for nodes not evaluated yet
+        List<PathfindingNode> openList = new List<PathfindingNode>();
+        //closed list is for nodes evaluated
+        List<PathfindingNode> closedList = new List<PathfindingNode>();
+        //initialise the first node, which is the first viable road piece outside the starting point
+        PathfindingNode firstNode = new PathfindingNode();
+        firstNode.currentGridPos = addedTile;
+        firstNode.parentNode = null;
+        firstNode.gCost = 0;
+        firstNode.hCost = CalculateHCost(firstNode.currentGridPos, endPoint);
+        firstNode.fCost = firstNode.gCost + firstNode.hCost;
+        openList.Add(firstNode);
+        PathfindingNode currentNode = new PathfindingNode();
+        bool pathFound = false;
 
         while (openList.Count != 0)
         {
-            PathfindingNode currentNode = openList[0];
+            currentNode = openList[0];
+            bool neighbourFound = false;
+            bool neighbourInOpenList = false;
+
             for (int i = 1; i < openList.Count; i++)
             {
                 if (currentNode.fCost > openList[i].fCost)
@@ -904,238 +939,128 @@ public class CollapseTest : MonoBehaviour
                     currentNode = openList[i];
                 }
             }
-            closedList.Add(currentNode);
             openList.Remove(currentNode);
-            if (currentNode.currentGridPos == roadpath.towerConnectionLocation)
+            closedList.Add(currentNode);
+            if(currentNode.currentGridPos == endPoint)
             {
-                ReconstructRoad(currentNode,roadpath);
-                Debug.Log("Last road coordinate: " + roadpath.roadGridCoordinates[roadpath.roadGridCoordinates.Count - 1]);
-                Debug.Log("Tower connection: " + roadpath.towerConnectionLocation);
-                viablePathFound = true;
+                pathFound = true;
                 break;
             }
-            List<Vector2Int> possibleRoadExtensions = RoadExtendOptions(currentNode.currentGridPos, roadpath);
-            foreach (Vector2Int possibleLocation in possibleRoadExtensions)
+            List<Vector2Int> neighbourTiles = ListAllNeighbours(currentNode.currentGridPos);
+            for (int i = 0; i < neighbourTiles.Count; i++)
             {
-                bool alreadyVisited = false;
-                foreach (PathfindingNode closedNode in closedList)
+                for (int j = 0; j < closedList.Count; j++)
                 {
-
-                    if (closedNode.currentGridPos == possibleLocation)
+                    if (neighbourTiles[i] == closedList[j].currentGridPos)
                     {
-                        alreadyVisited = true;
+                        neighbourFound = true;
                         break;
                     }
                 }
-                if (alreadyVisited)
+                for (int j = 0; j < openList.Count; j++)
                 {
-                    continue;
-                }
-                PathfindingNode candidateNode = new PathfindingNode();
-                candidateNode.currentGridPos = possibleLocation;
-                candidateNode.parentNode = currentNode;
-                candidateNode.gCost = currentNode.gCost + 1;
-                candidateNode.hCost =  CalculateHCost(candidateNode.currentGridPos, roadpath.towerConnectionLocation);
-                candidateNode.fCost = candidateNode.hCost + candidateNode.gCost;
-                bool alreadyInOpenList = false;
-                foreach(PathfindingNode node in openList)
-                {
-                    if(node.currentGridPos == possibleLocation)
+                    if (neighbourTiles[i] == openList[j].currentGridPos)
                     {
-                        alreadyInOpenList = true;
-                        if (candidateNode.gCost < node.gCost)
+                        neighbourFound = true;
+                        neighbourInOpenList = true;
+                        int newGCost = currentNode.gCost + 1;
+
+                        if (newGCost < openList[j].gCost)
                         {
-                            node.gCost = candidateNode.gCost;
-                            node.fCost = candidateNode.gCost + candidateNode.hCost;
-                            node.parentNode = currentNode;
+                            openList[j].parentNode = currentNode;
+                            openList[j].gCost = newGCost;
+                            openList[j].fCost = newGCost + openList[j].hCost;
                         }
+
                         break;
                     }
                 }
-                if (!alreadyInOpenList)
+                if(!neighbourFound)
                 {
-                    openList.Add(candidateNode);
+                    PathfindingNode addNeighbour = new PathfindingNode();
+                    addNeighbour.currentGridPos = neighbourTiles[i];
+                    addNeighbour.parentNode = currentNode;
+                    addNeighbour.gCost = currentNode.gCost + 1;
+                    addNeighbour.hCost = CalculateHCost(addNeighbour.currentGridPos, endPoint);
+                    addNeighbour.fCost = addNeighbour.gCost + addNeighbour.hCost;
+                    openList.Add(addNeighbour);
                 }
-            }
-        }
-        if (viablePathFound)
-        {
-            foreach(Vector2Int road in roadpath.roadGridCoordinates)
-            {
-                tempGrid[road.x, road.y] = RoadCellOccupations.Road;
-            }
-        }
-        Debug.Log("Path ID: " + roadpath.craterID);
-        Debug.Log("Crater: " + roadpath.parentCraterLocation);
-        Debug.Log("Viable path: " + viablePathFound);
+                neighbourFound = false;
 
-        if (viablePathFound)
-        {
-            Debug.Log("First road tile: " + roadpath.roadGridCoordinates[0]);
-            Debug.Log("Last road tile: " + roadpath.roadGridCoordinates[roadpath.roadGridCoordinates.Count - 1]);
-            Debug.Log("Tower connection: " + roadpath.towerConnectionLocation);
-        }
-        else
-        {
-            Debug.LogWarning("No viable path found for: " + roadpath.craterID);
-        }
-    }
-
-    void ReconstructRoad(PathfindingNode destinationNode, RoadPath roadpath)
-    {
-        PathfindingNode node = destinationNode;
-        while (node.parentNode != null)
-        {
-            roadpath.roadGridCoordinates.Add(node.currentGridPos);
-            node = node.parentNode;
-        }
-        roadpath.roadGridCoordinates.Reverse();
-    }
-
-    public bool CheckRoadNeighbour(Vector2Int neighbourPosition, RoadPath roadPath)
-    {
-        return (roadPath.roadGridCoordinates.Contains(neighbourPosition));
-    }
-
-    public List<Direction> ListAllRoadNeighbour(Vector2Int currentPosition,RoadPath roadpath)
-    {
-        List<Direction> listOfRoadNeighbours = new List<Direction>();
-        Vector2Int passThroughVal = new Vector2Int();
-
-        if(currentPosition.y - 1 > -1)
-        {
-            passThroughVal.x = currentPosition.x;
-            passThroughVal.y =  currentPosition.y - 1;
-            if (CheckRoadNeighbour(passThroughVal,roadpath))
-            {
-                listOfRoadNeighbours.Add(Direction.north);
             }
         }
-        if (currentPosition.x + 1 < gridSize)
+        if (pathFound)
         {
-            passThroughVal.x = currentPosition.x + 1;
-            passThroughVal.y = currentPosition.y;
-            if (CheckRoadNeighbour(passThroughVal, roadpath))
+            List<Vector2Int> reconstructedPath = new List<Vector2Int>();
+            PathfindingNode tempNode = currentNode;
+            //reconstructedPath.Add(tempNode.currentGridPos);
+            while (tempNode.parentNode != null)
             {
-                listOfRoadNeighbours.Add(Direction.east);
+                reconstructedPath.Add(tempNode.currentGridPos);
+                tempNode = tempNode.parentNode;
             }
-        }
-        if (currentPosition.y + 1 < gridSize)
-        {
-            passThroughVal.x = currentPosition.x;
-            passThroughVal.y = currentPosition.y + 1;
-            if (CheckRoadNeighbour(passThroughVal, roadpath))
-            {
-                listOfRoadNeighbours.Add(Direction.south);
-            }
-        }
-        if (currentPosition.x - 1 > -1)
-        {
-            passThroughVal.x = currentPosition.x -1;
-            passThroughVal.y = currentPosition.y;
-            if (CheckRoadNeighbour(passThroughVal, roadpath))
-            {
-                listOfRoadNeighbours.Add(Direction.west);
-            }
-        }
-        if (roadpath.roadGridCoordinates != null && currentPosition == roadpath.roadGridCoordinates[0])
-        {
-            listOfRoadNeighbours.Add(TileToTileDirection(currentPosition, roadpath.parentCraterLocation));
-        }
-        
-        if (roadpath.roadGridCoordinates != null && currentPosition == roadpath.roadGridCoordinates.Last())
-        {
-            listOfRoadNeighbours.Add(TileToTileDirection(currentPosition, towerGridCoordinates));
-        }
-        return listOfRoadNeighbours;
-    }
+            reconstructedPath.Add(tempNode.currentGridPos);
+            reconstructedPath.Reverse();
+            ;
+            roadPath.roadGridCoordinates.Clear();
+            roadPath.roadGridCoordinates.AddRange(reconstructedPath);
 
-    public Direction TileToTileDirection(Vector2Int curentTile, Vector2Int neighbourTile)
-    {
-        Direction tileDirection;
-        if(curentTile.x != neighbourTile.x)
-        {
-            if(curentTile.x < neighbourTile.x)
+            for (int i = 0; i < reconstructedPath.Count; i++)
             {
-                tileDirection = Direction.east;
-            }
-            else
-            {
-                tileDirection = Direction.west;
+                Vector2Int roadPosition = reconstructedPath[i];
+
+                grid[roadPosition.x, roadPosition.y].possibleTiles.Clear();
+                grid[roadPosition.x, roadPosition.y].possibleTiles.Add(terrainTile);
+                grid[roadPosition.x, roadPosition.y].collapsed = true;
+                collapseQueue.Enqueue(grid[roadPosition.x, roadPosition.y]);
             }
         }
         else
         {
-            if (curentTile.y < neighbourTile.y)
-            {
-                tileDirection = Direction.south;
-            }
-            else
-            {
-                tileDirection = Direction.north;
-            }
+            Debug.LogWarning("A* could not find a path to the destination.");
         }
-        return tileDirection;
     }
 
-    public TileType FindViableRoadTilesInList(List<Direction> directions)
+    public List<Vector2Int> ListAllNeighbours(Vector2Int nodePosition)
     {
-        TileType possibleRoad;
-        int requiredNorth = TERRAIN_EDGE;
-        int requiredEast = TERRAIN_EDGE;
-        int requiredSouth = TERRAIN_EDGE;
-        int requiredWest = TERRAIN_EDGE;
-
-        if (directions == null || directions.Count != 2)
+        List<Vector2Int> returnValues = new List<Vector2Int>();
+        Vector2Int validNeighbour = new Vector2Int();
+        if (nodePosition.x + 1 < gridSize)
         {
-            return null;
-        }
-        for (int i = 0; i < directions.Count; i++)
-        {
-            switch (directions[i])
+            if (tempGrid[nodePosition.x + 1, nodePosition.y] == RoadCellOccupations.Empty)
             {
-                case Direction.north:
-                    requiredNorth = ROAD_EDGE;
-                    break;
-                case Direction.south:
-                    requiredSouth = ROAD_EDGE;
-                    break;
-                case Direction.east:
-                    requiredEast = ROAD_EDGE;
-                    break;
-                case Direction.west:
-                    requiredWest = ROAD_EDGE;
-                    break;
-                default:
-                    break;
+                validNeighbour.x = nodePosition.x + 1;
+                validNeighbour.y = nodePosition.y;
+                returnValues.Add(validNeighbour);
             }
         }
-        for (int j = 0; j < allPossibleTiles.Count; j++)
+        if (nodePosition.x - 1 > -1)
         {
-            possibleRoad = allPossibleTiles[j];
-            if (possibleRoad.north == requiredNorth && possibleRoad.south == requiredSouth
-                && possibleRoad.east == requiredEast && possibleRoad.west == requiredWest)
+            if (tempGrid[nodePosition.x - 1, nodePosition.y] == RoadCellOccupations.Empty)
             {
-                return possibleRoad;
+                validNeighbour.x = nodePosition.x - 1;
+                validNeighbour.y = nodePosition.y;
+                returnValues.Add(validNeighbour);
             }
         }
-        return null;
-    }
-
-    public void AssignRoadTiles(RoadPath roadPath)
-    {
-        int x;
-        int y;
-        TileType assignedRoad;
-        for (int i = 0; i < roadPath.roadGridCoordinates.Count; i++)
+        if (nodePosition.y + 1 < gridSize)
         {
-            assignedRoad = FindViableRoadTilesInList(ListAllRoadNeighbour(roadPath.roadGridCoordinates[i],roadPath));
-            x = roadPath.roadGridCoordinates[i].x;
-            y = roadPath.roadGridCoordinates[i].y;
-            grid[x, y].possibleTiles.Clear();
-            grid[x, y].possibleTiles.Add(assignedRoad);
-            grid[x, y].collapsed = true;
-            collapseQueue.Enqueue(grid[x, y]);
+            if (tempGrid[nodePosition.x, nodePosition.y + 1] == RoadCellOccupations.Empty)
+            {
+                validNeighbour.x = nodePosition.x;
+                validNeighbour.y = nodePosition.y + 1;
+                returnValues.Add(validNeighbour);
+            }
         }
+        if (nodePosition.y - 1 > -1)
+        {
+            if (tempGrid[nodePosition.x, nodePosition.y - 1] == RoadCellOccupations.Empty)
+            {
+                validNeighbour.x = nodePosition.x;
+                validNeighbour.y = nodePosition.y - 1;
+                returnValues.Add(validNeighbour);
+            }
+        }
+        return returnValues;
     }
 }

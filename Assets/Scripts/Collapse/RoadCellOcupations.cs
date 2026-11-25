@@ -6,5 +6,5 @@ using UnityEngine;
 
 public enum RoadCellOccupations
 {
-    Empty, POI, Road, Reserved
+    Empty, POI, Road
 }
