@@ -7,6 +7,8 @@ public class WaveFunctionCollapse : MonoBehaviour
     public GameObject TileCrater;
     public GameObject TileStriaght;
     public GameObject TileIntersection;
+    public GameObject TileIntersectionFour;
+    public GameObject TileEndRoad;
     public GameObject TileTower;
     public GameObject TileElbowRight;
     public GameObject TileFlat;
@@ -35,6 +37,9 @@ public class WaveFunctionCollapse : MonoBehaviour
                     case TileUnique.terrain:
                         tileGenerated = TileFlat;
                         break;
+                    case TileUnique.roadIntersectionFour:
+                        tileGenerated = TileIntersectionFour;
+                        break;
                     case TileUnique.crater:
                         tileGenerated = TileCrater;
                         break;
@@ -49,6 +54,9 @@ public class WaveFunctionCollapse : MonoBehaviour
                         break;
                     case TileUnique.tower:
                         tileGenerated = TileTower;
+                        break;
+                    case TileUnique.roadEnd:
+                        tileGenerated = TileEndRoad;
                         break;
                     default:
 

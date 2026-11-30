@@ -7,5 +7,7 @@ public enum TileUnique
     roadStraight,
     roadCorner,
     roadIntersection,
+    roadIntersectionFour,
+    roadEnd,
     terrain
 }

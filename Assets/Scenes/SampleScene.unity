@@ -465,7 +465,7 @@ MonoBehaviour:
   waveFunctionCollapse: {fileID: 945633448}
   terrainTile:
     tileGroup: 0
-    tileUnique: 0
+    tileUnique: 7
     rotation: 0
     north: 0
     east: 0
@@ -473,7 +473,7 @@ MonoBehaviour:
     west: 0
   verticalRoad:
     tileGroup: 0
-    tileUnique: 0
+    tileUnique: 2
     rotation: 0
     north: 0
     east: 0
@@ -481,7 +481,7 @@ MonoBehaviour:
     west: 0
   CornerRoad:
     tileGroup: 0
-    tileUnique: 0
+    tileUnique: 3
     rotation: 0
     north: 0
     east: 0
@@ -489,7 +489,23 @@ MonoBehaviour:
     west: 0
   IntersectionRoad:
     tileGroup: 0
-    tileUnique: 0
+    tileUnique: 4
+    rotation: 0
+    north: 0
+    east: 0
+    south: 0
+    west: 0
+  IntersectionRoadFour:
+    tileGroup: 0
+    tileUnique: 5
+    rotation: 0
+    north: 0
+    east: 0
+    south: 0
+    west: 0
+  EndRoad:
+    tileGroup: 0
+    tileUnique: 6
     rotation: 0
     north: 0
     east: 0
@@ -497,7 +513,7 @@ MonoBehaviour:
     west: 0
   Tower:
     tileGroup: 0
-    tileUnique: 0
+    tileUnique: 1
     rotation: 0
     north: 0
     east: 0
@@ -521,7 +537,31 @@ MonoBehaviour:
     west: 0
   OldCornerRoad:
     tileGroup: 0
-    tileUnique: 0
+    tileUnique: 3
+    rotation: 0
+    north: 0
+    east: 0
+    south: 0
+    west: 0
+  OldIntersectionRoad:
+    tileGroup: 0
+    tileUnique: 4
+    rotation: 0
+    north: 0
+    east: 0
+    south: 0
+    west: 0
+  OldIntersectionRoadFour:
+    tileGroup: 0
+    tileUnique: 5
+    rotation: 0
+    north: 0
+    east: 0
+    south: 0
+    west: 0
+  OldEndRoad:
+    tileGroup: 0
+    tileUnique: 6
     rotation: 0
     north: 0
     east: 0
@@ -544,7 +584,7 @@ MonoBehaviour:
     south: 0
     west: 0
   allPossibleTiles: []
-  gridSize: 10
+  gridSize: 20
 --- !u!114 &945633448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -560,6 +600,8 @@ MonoBehaviour:
   TileCrater: {fileID: 7831274911145678476, guid: 18e8a2dbffe70f741a00583b34c09bb2, type: 3}
   TileStriaght: {fileID: 8990725354041382518, guid: 0f9b16ce26bd63441b822eb21dd930fc, type: 3}
   TileIntersection: {fileID: 7655350718617791159, guid: bd23887938b03fa40a2df51a7115e940, type: 3}
+  TileIntersectionFour: {fileID: 931497229943082564, guid: df545e6cd84cf314c980f2005d16d291, type: 3}
+  TileEndRoad: {fileID: 931497229943082564, guid: df545e6cd84cf314c980f2005d16d291, type: 3}
   TileTower: {fileID: 669252206631391357, guid: 8393766f4c76ec743a54c0f29ee4f921, type: 3}
   TileElbowRight: {fileID: 7168488413862754211, guid: c189c0bcc3cf3354eba2674d47bdcc88, type: 3}
   TileFlat: {fileID: 2840485472594701186, guid: 8cb177fbbdd184246b7396ad3716cd5f, type: 3}

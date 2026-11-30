@@ -18,12 +18,17 @@ public class CollapseTest : MonoBehaviour
     public TileType verticalRoad;
     public TileType CornerRoad;
     public TileType IntersectionRoad;
+    public TileType IntersectionRoadFour;
+    public TileType EndRoad;
     public TileType Tower;
     public TileType Crater;
 
     //keeps info of initial tiles that have the same ID value for each side
     public TileType OldVerticalRoad;
     public TileType OldCornerRoad;
+    public TileType OldIntersectionRoad;
+    public TileType OldIntersectionRoadFour;
+    public TileType OldEndRoad;
     public TileType OldCrater;
     public TileType OldTower;
 
@@ -83,7 +88,7 @@ public class CollapseTest : MonoBehaviour
         //creates a tile template for Tiles that have the same IDs for every side
         //gives its initial rotation, what parent group it belongs to, the unique tile name, and then assigns the Tile Id's to every side to use in future
         terrainTile = PopulateTile(rotationNorth, TileParentGroup.Terrain, TileUnique.terrain, TERRAIN_EDGE, TERRAIN_EDGE, TERRAIN_EDGE, TERRAIN_EDGE);
-        IntersectionRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadIntersection, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE);
+        IntersectionRoadFour = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadIntersectionFour, ROAD_EDGE, ROAD_EDGE, ROAD_EDGE, ROAD_EDGE);
         Tower = PopulateTile(rotationNorth,TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE);
         OldTower = Tower;
 
@@ -98,6 +103,12 @@ public class CollapseTest : MonoBehaviour
                     verticalRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadStraight, TERRAIN_EDGE, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE);
                     OldVerticalRoad = verticalRoad;
 
+                    IntersectionRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadIntersection, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE);
+                    OldIntersectionRoad = IntersectionRoad;
+
+                    EndRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadEnd, TERRAIN_EDGE, ROAD_EDGE, TERRAIN_EDGE, TERRAIN_EDGE);
+                    OldEndRoad = EndRoad;
+
                     CornerRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadCorner, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE, TERRAIN_EDGE);
                     OldCornerRoad = CornerRoad;
 
@@ -110,16 +121,22 @@ public class CollapseTest : MonoBehaviour
                 case 1:
                     verticalRoad = ReCalculateRotation(OldVerticalRoad, rotationEast);
                     CornerRoad = ReCalculateRotation(OldCornerRoad, rotationEast);
+                    IntersectionRoad = ReCalculateRotation(OldIntersectionRoad, rotationEast);
+                    EndRoad = ReCalculateRotation(OldEndRoad, rotationEast);
                     Tower = ReCalculateRotation(OldTower, rotationEast);
                     Crater = ReCalculateRotation(OldCrater, rotationEast);
                     break;
                 case 2:
                     CornerRoad = ReCalculateRotation(OldCornerRoad, rotationWest);
+                    IntersectionRoad = ReCalculateRotation(OldIntersectionRoad, rotationWest);
+                    EndRoad = ReCalculateRotation(OldEndRoad, rotationWest);
                     Tower = ReCalculateRotation(OldTower, rotationWest);
                     Crater = ReCalculateRotation(OldCrater, rotationWest);
                     break;
                 case 3:
                     CornerRoad = ReCalculateRotation(OldCornerRoad, rotationSouth);
+                    IntersectionRoad = ReCalculateRotation(OldIntersectionRoad, rotationSouth);
+                    EndRoad = ReCalculateRotation(OldEndRoad, rotationSouth);
                     Tower = ReCalculateRotation(OldTower, rotationSouth);
                     Crater = ReCalculateRotation(OldCrater, rotationSouth);
                     break;
@@ -134,12 +151,15 @@ public class CollapseTest : MonoBehaviour
                 allPossibleTiles.Add(verticalRoad);
             }
             allPossibleTiles.Add(CornerRoad);
+            allPossibleTiles.Add(IntersectionRoad);
+            allPossibleTiles.Add(EndRoad);
             //allPossibleTiles.Add(Crater);
             //allPossibleTiles.Add(Tower);
         }
         //adds the tile to the list of possible tiles
         allPossibleTiles.Add(terrainTile);
-        allPossibleTiles.Add(IntersectionRoad);
+        allPossibleTiles.Add(IntersectionRoadFour);
+        //allPossibleTiles.Add(EndRoad);
 
         //instantiates a new GridCell class, squared from gridsize
         grid = new GridCell[gridSize, gridSize];
@@ -166,8 +186,8 @@ public class CollapseTest : MonoBehaviour
         PopulateTempGrid();
 
         GenerateRoadPath(craterOnePath, craterOneGridCoordinates, craterOneTowerConnection, CraterID.CraterOne);
-        //GenerateRoadPath(craterTwoPath, craterTwoGridCoordinates, craterTwoTowerConnection, CraterID.CraterTwo);
-        //GenerateRoadPath(craterThreePath, craterThreeGridCoordinates, craterThreeTowerConnection, CraterID.CraterThree);
+        GenerateRoadPath(craterTwoPath, craterTwoGridCoordinates, craterTwoTowerConnection, CraterID.CraterTwo);
+        GenerateRoadPath(craterThreePath, craterThreeGridCoordinates, craterThreeTowerConnection, CraterID.CraterThree);
 
 
         while (!generationComplete && !contradictionFound)
@@ -202,6 +222,7 @@ public class CollapseTest : MonoBehaviour
                     if (grid[gridCell.gridX, gridCell.gridY - 1].possibleTiles.Count == 0)
                     {
                         Debug.Log("North tile has 0 possibilities");
+                        Debug.LogError($"Contradiction at ({gridCell.gridX}, {gridCell.gridY})");
                         contradictionFound = true;
                         break;
                     }
@@ -239,6 +260,7 @@ public class CollapseTest : MonoBehaviour
                     if (grid[gridCell.gridX, gridCell.gridY + 1].possibleTiles.Count == 0)
                     {
                         Debug.Log("South tile has 0 possibilities");
+                        Debug.LogError($"Contradiction at ({gridCell.gridX}, {gridCell.gridY})");
                         contradictionFound = true;
                         break;
                     }
@@ -274,6 +296,7 @@ public class CollapseTest : MonoBehaviour
                     if (grid[gridCell.gridX - 1, gridCell.gridY].possibleTiles.Count == 0)
                     {
                         Debug.Log("West tile has 0 possibilities");
+                        Debug.LogError($"Contradiction at ({gridCell.gridX}, {gridCell.gridY})");
                         contradictionFound = true;
                         break;
                     }
@@ -308,7 +331,27 @@ public class CollapseTest : MonoBehaviour
                     if (grid[gridCell.gridX + 1, gridCell.gridY].possibleTiles.Count == 0)
                     {
                         Debug.Log("East tile has 0 possibilities");
+                        Debug.LogError($"Contradiction at ({gridCell.gridX}, {gridCell.gridY})");
                         contradictionFound = true;
+
+                        if (grid[gridCell.gridX + 1, gridCell.gridY].possibleTiles.Count == 0)
+                        {
+                            Debug.Log("East tile has 0 possibilities");
+                            Debug.LogError($"Contradiction at ({gridCell.gridX}, {gridCell.gridY})");
+                            Debug.Log($"Current cell: ({gridCell.gridX}, {gridCell.gridY})");
+
+                            Debug.Log($"East neighbour: ({gridCell.gridX + 1}, {gridCell.gridY})");
+
+                            Debug.Log("Current cell possible tiles:");
+
+                            foreach (TileType tile in gridCell.possibleTiles)
+                            {
+                                Debug.Log($"{tile.tileUnique} Rotation: {tile.rotation} | N:{tile.north} E:{tile.east} S:{tile.south} W:{tile.west}");
+                            }
+                            contradictionFound = true;
+                            break;
+                        }
+
                         break;
                     }
                     //Adds the eastern tile to the queue to be checked if east is a valid tile
@@ -493,7 +536,6 @@ public class CollapseTest : MonoBehaviour
             POECoordinates[0] = UnityEngine.Random.Range(gridThrird, gridSize - gridThrird);
             POECoordinates[1] = UnityEngine.Random.Range(gridThrird, gridSize - gridThrird);
 
-
             switch (TowerRotationVal)
             {
                 case 1: //0
@@ -522,19 +564,21 @@ public class CollapseTest : MonoBehaviour
 
             towerPlaced = true;
             towerRotation = TowerRotationVal;
+            Debug.Log("Tower Rotation Value: " + towerRotation);
         }
         else
         {
+            int tempGridMargin = 3;
             switch (row)
             {
                 case 1:
-                    POECoordinates[0] = UnityEngine.Random.Range(1, gridThrird);
+                    POECoordinates[0] = UnityEngine.Random.Range(1 , gridThrird );
                     break;
                 case 2:
-                    POECoordinates[0] = UnityEngine.Random.Range(gridThrird + 1, gridSize - gridThrird);
+                    POECoordinates[0] = UnityEngine.Random.Range(gridThrird + 1 , gridSize - gridThrird );
                     break;
                 case 3:
-                    POECoordinates[0] = UnityEngine.Random.Range(gridSize - gridThrird + 1, gridSize);
+                    POECoordinates[0] = UnityEngine.Random.Range(gridSize - gridThrird + 1 , gridSize );
                     break;
                 default:
                     break;
@@ -542,13 +586,13 @@ public class CollapseTest : MonoBehaviour
             switch (column)
             {
                 case 1:
-                    POECoordinates[1] = UnityEngine.Random.Range(1, gridThrird);
+                    POECoordinates[1] = UnityEngine.Random.Range(1 , gridThrird );
                     break;
                 case 2:
-                    POECoordinates[1] = UnityEngine.Random.Range(gridThrird + 1, gridSize - gridThrird);
+                    POECoordinates[1] = UnityEngine.Random.Range(gridThrird + 1 , gridSize - gridThrird );
                     break;
                 case 3:
-                    POECoordinates[1] = UnityEngine.Random.Range(gridSize - gridThrird + 1, gridSize);
+                    POECoordinates[1] = UnityEngine.Random.Range(gridSize - gridThrird + 1 , gridSize );
                     break;
                 default:
                     break;
@@ -601,58 +645,63 @@ public class CollapseTest : MonoBehaviour
         {
             case 1: //0
                 //crater One
-                craterOneGridCoordinates = FindPOILocation(3, 3);
+                craterOneGridCoordinates = FindPOILocation(3, 1);
 
                 //crater Two
-                craterTwoGridCoordinates = FindPOILocation(1, 3);
+                craterTwoGridCoordinates = FindPOILocation(3, 3);
 
                 //crater Three
-                craterThreeGridCoordinates = FindPOILocation(2, 1);
+                craterThreeGridCoordinates = FindPOILocation(1, 2);
+                Debug.Log("Executing 0 degree POI placement");
                 break;
             case 2: // 90
                 //crater One
                 craterOneGridCoordinates = FindPOILocation(3, 3);
 
                 //crater Two
-                craterTwoGridCoordinates = FindPOILocation(3, 1);
-
-                //Crater Three
-                craterThreeGridCoordinates = FindPOILocation(1, 2);
-                break;
-            case 3: // 180
-                //crater One
-                craterOneGridCoordinates = FindPOILocation(3, 1);
-
-                //crater Two
                 craterTwoGridCoordinates = FindPOILocation(1, 3);
 
                 //Crater Three
                 craterThreeGridCoordinates = FindPOILocation(2, 1);
+                Debug.Log("Executing 90 degree POI placement");
+                break;
+            case 3: // 180
+                //crater One
+                craterOneGridCoordinates = FindPOILocation(1, 2);
+
+                //crater Two
+                craterTwoGridCoordinates = FindPOILocation(1, 1);
+
+                //Crater Three
+                craterThreeGridCoordinates = FindPOILocation(3, 2);
+                Debug.Log("Executing 180 degree POI placement");
                 break;
             case 4: //270
                 //crater One
                 craterOneGridCoordinates = FindPOILocation(1, 1);
 
                 //crater Two
-                craterTwoGridCoordinates = FindPOILocation(1, 3);
+                craterTwoGridCoordinates = FindPOILocation(3, 1);
 
                 //Crater Three
-                craterThreeGridCoordinates = FindPOILocation(3, 2);
+                craterThreeGridCoordinates = FindPOILocation(2, 3);
+                Debug.Log("Executing 270 degree POI placement");
                 break;
             default:
                 break;
         }
+        Debug.Log($"Tower Rotation: {towerRotation}");
+        Debug.Log($"Crater One Region: {craterOneGridCoordinates}");
+        Debug.Log($"Crater Two Region: {craterTwoGridCoordinates}");
+        Debug.Log($"Crater Three Region: {craterThreeGridCoordinates}");
+        Debug.Log($"Tower position: {towerGridCoordinates}");
+        Debug.Log($"CraterOne position: {craterOneGridCoordinates}");
+        Debug.Log($"CraterOne tower connection: {craterOneTowerConnection}");
 
         craterOneTowerConnection = CalculateEndPointLocation(towerGridCoordinates.x,towerGridCoordinates.y, towerDirection, CraterID.CraterOne);
         craterTwoTowerConnection = CalculateEndPointLocation(towerGridCoordinates.x,towerGridCoordinates.y, towerDirection, CraterID.CraterTwo);
         craterThreeTowerConnection = CalculateEndPointLocation(towerGridCoordinates.x,towerGridCoordinates.y, towerDirection, CraterID.CraterThree);
-        //Debug.Log("Tower: {towerGridCoordinates}");
-        //Debug.Log("Crater One: {craterOneGridCoordinates}");
-        //Debug.Log("Crater One Connection: {craterOneTowerConnection}");
-        //Debug.Log("Crater Two: {craterTwoGridCoordinates}");
-        //Debug.Log("Crater Two Connection: {craterTwoTowerConnection}");
-        //Debug.Log("Crater Three: {craterThreeGridCoordinates}");
-        //Debug.Log("Crater Three Connection: {craterThreeTowerConnection}");
+
     }
 
     public TileType RandomCraterRotation(out Direction entranceDirection)
@@ -662,19 +711,19 @@ public class CollapseTest : MonoBehaviour
         {
             case 1: //0
                 Crater = ReCalculateRotation(OldCrater, rotationNorth);
-                entranceDirection = Direction.west;
+                entranceDirection = Direction.east;
                 break;
             case 2: // 90
                 Crater = ReCalculateRotation(OldCrater, rotationEast);
-                entranceDirection = Direction.north;
+                entranceDirection = Direction.south;
                 break;
             case 3: // 180
                 Crater = ReCalculateRotation(OldCrater, rotationSouth);
-                entranceDirection = Direction.east;
+                entranceDirection = Direction.west;
                 break;
             case 4: // 270
                 Crater = ReCalculateRotation(OldCrater, rotationWest);
-                entranceDirection = Direction.south;
+                entranceDirection = Direction.north;
                 break;
             default:
                 Crater = ReCalculateRotation(OldCrater, rotationEast);
@@ -695,13 +744,13 @@ public class CollapseTest : MonoBehaviour
                 switch (craterId)
                 {
                     case CraterID.CraterOne:
-                        towerConnectionLocation = new Vector2Int(x - 1, y);
+                        towerConnectionLocation = new Vector2Int(x , y - 1);
                         break;
                     case CraterID.CraterTwo:
-                        towerConnectionLocation = new Vector2Int(x + 1, y);
+                        towerConnectionLocation = new Vector2Int(x, y + 1);
                         break;
                     case CraterID.CraterThree:
-                        towerConnectionLocation = new Vector2Int(x, y - 1);
+                        towerConnectionLocation = new Vector2Int(x - 1, y);
                         break;
                     default:
                         break;
@@ -711,13 +760,13 @@ public class CollapseTest : MonoBehaviour
                 switch (craterId)
                 {
                     case CraterID.CraterOne:
-                        towerConnectionLocation = new Vector2Int(x, y + 1);
+                        towerConnectionLocation = new Vector2Int(x + 1, y);
                         break;
                     case CraterID.CraterTwo:
-                        towerConnectionLocation = new Vector2Int(x, y - 1);
+                        towerConnectionLocation = new Vector2Int(x - 1, y);
                         break;
                     case CraterID.CraterThree:
-                        towerConnectionLocation = new Vector2Int(x - 1, y);
+                        towerConnectionLocation = new Vector2Int(x , y - 1);
                         break;
                     default:
                         break;
@@ -727,13 +776,13 @@ public class CollapseTest : MonoBehaviour
                 switch (craterId)
                 {
                     case CraterID.CraterOne:
-                        towerConnectionLocation = new Vector2Int(x + 1, y);
+                        towerConnectionLocation = new Vector2Int(x, y + 1);
                         break;
                     case CraterID.CraterTwo:
-                        towerConnectionLocation = new Vector2Int(x - 1, y);
+                        towerConnectionLocation = new Vector2Int(x, y - 1);
                         break;
                     case CraterID.CraterThree:
-                        towerConnectionLocation = new Vector2Int(x, y - 1);
+                        towerConnectionLocation = new Vector2Int(x + 1, y);
                         break;
                     default:
                         break;
@@ -743,13 +792,13 @@ public class CollapseTest : MonoBehaviour
                 switch (craterId)
                 {
                     case CraterID.CraterOne:
-                        towerConnectionLocation = new Vector2Int(x, y + 1);
+                        towerConnectionLocation = new Vector2Int(x - 1, y);
                         break;
                     case CraterID.CraterTwo:
-                        towerConnectionLocation = new Vector2Int(x, y - 1);
+                        towerConnectionLocation = new Vector2Int(x + 1, y);
                         break;
                     case CraterID.CraterThree:
-                        towerConnectionLocation = new Vector2Int(x + 1, y);
+                        towerConnectionLocation = new Vector2Int(x, y + 1);
                         break;
                     default:
                         break;
@@ -787,7 +836,7 @@ public class CollapseTest : MonoBehaviour
                 craterThreePath.towerHookupDirection = Direction.south;
                 break;
             case Direction.east:
-                craterOnePath.towerHookupDirection = Direction.south;
+                craterOnePath.towerHookupDirection = Direction.north;
                 craterTwoPath.towerHookupDirection = Direction.north;
                 craterThreePath.towerHookupDirection = Direction.west;
                 break;
@@ -870,6 +919,8 @@ public class CollapseTest : MonoBehaviour
             default:
                 break;
         }
+        Debug.Log($"{craterID} crater position: {startPoint}");
+        Debug.Log($"{craterID} stored direction: {craterDirection}");
 
         //Find Starting Coordinate
         Vector2Int addedTile = new Vector2Int();
@@ -911,6 +962,8 @@ public class CollapseTest : MonoBehaviour
                 break;
         }
 
+        Debug.Log($"{craterID} first road position: {addedTile}");
+
         //open list is for nodes not evaluated yet
         List<PathfindingNode> openList = new List<PathfindingNode>();
         //closed list is for nodes evaluated
@@ -949,6 +1002,12 @@ public class CollapseTest : MonoBehaviour
             List<Vector2Int> neighbourTiles = ListAllNeighbours(currentNode.currentGridPos);
             for (int i = 0; i < neighbourTiles.Count; i++)
             {
+                int distanceFromTower = Mathf.Abs(neighbourTiles[i].x - towerGridCoordinates.x) + Mathf.Abs(neighbourTiles[i].y - towerGridCoordinates.y);
+
+                if (distanceFromTower == 1 && neighbourTiles[i] != endPoint)
+                {
+                    continue;
+                }
                 for (int j = 0; j < closedList.Count; j++)
                 {
                     if (neighbourTiles[i] == closedList[j].currentGridPos)
@@ -1004,21 +1063,24 @@ public class CollapseTest : MonoBehaviour
             ;
             roadPath.roadGridCoordinates.Clear();
             roadPath.roadGridCoordinates.AddRange(reconstructedPath);
+            Debug.Log($"CraterOne complete path: {string.Join(" -> ", reconstructedPath)}");
 
             for (int i = 0; i < reconstructedPath.Count; i++)
             {
                 Vector2Int roadPosition = reconstructedPath[i];
 
                 grid[roadPosition.x, roadPosition.y].possibleTiles.Clear();
-                grid[roadPosition.x, roadPosition.y].possibleTiles.Add(terrainTile);
+                grid[roadPosition.x, roadPosition.y].possibleTiles.Add(IntersectionRoadFour);
                 grid[roadPosition.x, roadPosition.y].collapsed = true;
                 collapseQueue.Enqueue(grid[roadPosition.x, roadPosition.y]);
+                tempGrid[roadPosition.x, roadPosition.y] = RoadCellOccupations.Road;
             }
         }
         else
         {
             Debug.LogWarning("A* could not find a path to the destination.");
         }
+        Debug.Log($"{roadPath.roadGridCoordinates.Count} cells in {craterID} path");
     }
 
     public List<Vector2Int> ListAllNeighbours(Vector2Int nodePosition)
