@@ -34,6 +34,7 @@ public class CollapseTest : MonoBehaviour
 
     //this list gets filled with all the possible tiles a cell can be as well as their rotated varients where relevent 
     public List<TileType> allPossibleTiles = new List<TileType>();
+    public List<TileType> roadPossibilities = new List<TileType>();
 
     //determines the size of the grid, it will be a square of whatever value is selected
     public int gridSize;
@@ -149,8 +150,10 @@ public class CollapseTest : MonoBehaviour
                 //tiles that share 2 ID's where the same ID is opposite each other doesnt have to be added twice as they can be rotated
                 //for the opposite axis
                 allPossibleTiles.Add(verticalRoad);
+                roadPossibilities.Add(verticalRoad);
             }
             allPossibleTiles.Add(CornerRoad);
+            roadPossibilities.Add(CornerRoad);
             allPossibleTiles.Add(IntersectionRoad);
             allPossibleTiles.Add(EndRoad);
             //allPossibleTiles.Add(Crater);
@@ -159,7 +162,6 @@ public class CollapseTest : MonoBehaviour
         //adds the tile to the list of possible tiles
         allPossibleTiles.Add(terrainTile);
         allPossibleTiles.Add(IntersectionRoadFour);
-        //allPossibleTiles.Add(EndRoad);
 
         //instantiates a new GridCell class, squared from gridsize
         grid = new GridCell[gridSize, gridSize];
@@ -185,8 +187,8 @@ public class CollapseTest : MonoBehaviour
         InitialiseRoadPaths();
         PopulateTempGrid();
 
-        GenerateRoadPath(craterOnePath, craterOneGridCoordinates, craterOneTowerConnection, CraterID.CraterOne);
-        GenerateRoadPath(craterTwoPath, craterTwoGridCoordinates, craterTwoTowerConnection, CraterID.CraterTwo);
+        //GenerateRoadPath(craterOnePath, craterOneGridCoordinates, craterOneTowerConnection, CraterID.CraterOne);
+        //GenerateRoadPath(craterTwoPath, craterTwoGridCoordinates, craterTwoTowerConnection, CraterID.CraterTwo);
         GenerateRoadPath(craterThreePath, craterThreeGridCoordinates, craterThreeTowerConnection, CraterID.CraterThree);
 
 
@@ -1070,7 +1072,9 @@ public class CollapseTest : MonoBehaviour
                 Vector2Int roadPosition = reconstructedPath[i];
 
                 grid[roadPosition.x, roadPosition.y].possibleTiles.Clear();
-                grid[roadPosition.x, roadPosition.y].possibleTiles.Add(IntersectionRoadFour);
+                ;
+                ReturnRoadPiece(reconstructedPath, i, startPoint,endPoint);
+                grid[roadPosition.x, roadPosition.y].possibleTiles.Add(ReturnRoadPiece(reconstructedPath, i, startPoint, endPoint));
                 grid[roadPosition.x, roadPosition.y].collapsed = true;
                 collapseQueue.Enqueue(grid[roadPosition.x, roadPosition.y]);
                 tempGrid[roadPosition.x, roadPosition.y] = RoadCellOccupations.Road;
@@ -1124,5 +1128,128 @@ public class CollapseTest : MonoBehaviour
             }
         }
         return returnValues;
+    }
+
+    public TileType ReturnRoadPiece(List<Vector2Int> roadPath, int currentIndex, Vector2Int startPoint, Vector2Int endPoint)
+    {
+        Vector2Int previousNodePos;
+        Vector2Int nextNodePos;
+
+        Direction incomingDirection = Direction.north;
+        Direction outgoingDirection = Direction.south;
+
+
+
+        if (currentIndex > 0)
+        {
+            previousNodePos = roadPath[currentIndex - 1];
+        }
+        else
+        {
+            previousNodePos = startPoint;
+        }
+        if (currentIndex < roadPath.Count() - 1)
+        {
+            nextNodePos = roadPath[currentIndex + 1];
+        }
+        else
+        {
+            nextNodePos = endPoint;
+        }
+
+        if(previousNodePos.x < roadPath[currentIndex].x)
+        {
+            incomingDirection = Direction.west;
+        }else if(previousNodePos.x > roadPath[currentIndex].x)
+        {
+            incomingDirection = Direction.east;
+        }
+        else if (previousNodePos.y < roadPath[currentIndex].y)
+        {
+            incomingDirection = Direction.north;
+        }
+        else if (previousNodePos.y > roadPath[currentIndex].y)
+        {
+            incomingDirection = Direction.south;
+        }
+
+
+        if (nextNodePos.x < roadPath[currentIndex].x)
+        {
+            outgoingDirection = Direction.west;
+        }
+        else if (nextNodePos.x > roadPath[currentIndex].x)
+        {
+            outgoingDirection = Direction.east;
+        }
+        else if (nextNodePos.y < roadPath[currentIndex].y)
+        {
+            outgoingDirection = Direction.north;
+        }
+        else if (nextNodePos.y > roadPath[currentIndex].y)
+        {
+            outgoingDirection = Direction.south;
+        }
+
+        List<TileType> wfcRoadPiece = new List<TileType>(roadPossibilities);
+
+        Direction currentDirection = incomingDirection;
+
+
+        for (int i =0; i < 2; i++)
+        {
+            switch (currentDirection)
+            {
+                case Direction.east:
+                    for (int j = 0; j < wfcRoadPiece.Count; j++)
+                    {
+                        if (wfcRoadPiece[j].east == TERRAIN_EDGE)
+                        {
+                            wfcRoadPiece.Remove(wfcRoadPiece[j]);
+                            j--;
+                        }
+                    }
+                    break;
+                case Direction.west:
+                    for (int j = 0; j < wfcRoadPiece.Count; j++)
+                    {
+                        if (wfcRoadPiece[j].west == TERRAIN_EDGE)
+                        {
+                            wfcRoadPiece.Remove(wfcRoadPiece[j]);
+                            j--;
+                        }
+                    }
+                    break;
+                case Direction.north:
+                    for (int j = 0; j < wfcRoadPiece.Count; j++)
+                    {
+                        if (wfcRoadPiece[j].north == TERRAIN_EDGE)
+                        {
+                            wfcRoadPiece.Remove(wfcRoadPiece[j]);
+                            j--;
+                        }
+                    }
+                    break;
+                case Direction.south:
+                    for (int j = 0; j < wfcRoadPiece.Count; j++)
+                    {
+                        if (wfcRoadPiece[j].south == TERRAIN_EDGE)
+                        {
+                            wfcRoadPiece.Remove(wfcRoadPiece[j]);
+                            j--;
+                        }
+                    }
+                    break;
+                default:
+                    break;
+            }
+            currentDirection = outgoingDirection;
+        }
+
+        Debug.Log($"Incoming: {incomingDirection}");
+        Debug.Log($"Outgoing: {outgoingDirection}");
+        Debug.Log($"Remaining pieces: {wfcRoadPiece.Count}");
+
+        return (wfcRoadPiece[0]);
     }
 }
