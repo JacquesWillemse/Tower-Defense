@@ -149,19 +149,19 @@ public class CollapseTest : MonoBehaviour
             {
                 //tiles that share 2 ID's where the same ID is opposite each other doesnt have to be added twice as they can be rotated
                 //for the opposite axis
-                allPossibleTiles.Add(verticalRoad);
+                //allPossibleTiles.Add(verticalRoad);
                 roadPossibilities.Add(verticalRoad);
             }
-            allPossibleTiles.Add(CornerRoad);
+            //allPossibleTiles.Add(CornerRoad);
             roadPossibilities.Add(CornerRoad);
-            allPossibleTiles.Add(IntersectionRoad);
-            allPossibleTiles.Add(EndRoad);
+            //allPossibleTiles.Add(IntersectionRoad);
+            //allPossibleTiles.Add(EndRoad);
             //allPossibleTiles.Add(Crater);
             //allPossibleTiles.Add(Tower);
         }
         //adds the tile to the list of possible tiles
         allPossibleTiles.Add(terrainTile);
-        allPossibleTiles.Add(IntersectionRoadFour);
+        //allPossibleTiles.Add(IntersectionRoadFour);
 
         //instantiates a new GridCell class, squared from gridsize
         grid = new GridCell[gridSize, gridSize];
@@ -187,8 +187,8 @@ public class CollapseTest : MonoBehaviour
         InitialiseRoadPaths();
         PopulateTempGrid();
 
-        //GenerateRoadPath(craterOnePath, craterOneGridCoordinates, craterOneTowerConnection, CraterID.CraterOne);
-        //GenerateRoadPath(craterTwoPath, craterTwoGridCoordinates, craterTwoTowerConnection, CraterID.CraterTwo);
+        GenerateRoadPath(craterOnePath, craterOneGridCoordinates, craterOneTowerConnection, CraterID.CraterOne);
+        GenerateRoadPath(craterTwoPath, craterTwoGridCoordinates, craterTwoTowerConnection, CraterID.CraterTwo);
         GenerateRoadPath(craterThreePath, craterThreeGridCoordinates, craterThreeTowerConnection, CraterID.CraterThree);
 
 
@@ -1154,7 +1154,7 @@ public class CollapseTest : MonoBehaviour
         }
         else
         {
-            nextNodePos = endPoint;
+            nextNodePos = towerGridCoordinates;
         }
 
         if(previousNodePos.x < roadPath[currentIndex].x)

@@ -584,6 +584,7 @@ MonoBehaviour:
     south: 0
     west: 0
   allPossibleTiles: []
+  roadPossibilities: []
   gridSize: 20
 --- !u!114 &945633448
 MonoBehaviour:
