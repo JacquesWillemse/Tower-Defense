@@ -10,7 +10,13 @@ public class CallFromJSON : MonoBehaviour
         TileIntersectionWF,
         TileRightWF,
         TileFlatWF,
-        TileTowerWF
+        TileTowerWF,
+
+        Tile_Crater_Terrain,
+        Tile_Road_Terrain,
+        Tile_CornerRoad_Terrain,
+        Tile_Tower_Tower,
+        Tile_Terrain
     }
 
 

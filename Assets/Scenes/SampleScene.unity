@@ -119,6 +119,26 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &120955999 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+  m_PrefabInstance: {fileID: 1483620919}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &120956000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120955999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee6c999b136df1d4aa11f1cd161a5273, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MeshReverseEngineer
+  meshFilter: {fileID: -5754084199372789682, guid: 71ca6322539cab6499953b93777270c1, type: 3}
+  renderer: {fileID: -7511558181221131132, guid: 71ca6322539cab6499953b93777270c1, type: 3}
+  MeshName: Tile_Terrain
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -463,17 +483,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollapseTest
   waveFunctionCollapse: {fileID: 945633448}
-  terrainTile:
+  TerrainTile:
     tileGroup: 0
-    tileUnique: 7
+    tileUnique: 0
     rotation: 0
     north: 0
     east: 0
     south: 0
     west: 0
-  verticalRoad:
+  RoadTerrain:
     tileGroup: 0
-    tileUnique: 2
+    tileUnique: 0
     rotation: 0
     north: 0
     east: 0
@@ -487,39 +507,7 @@ MonoBehaviour:
     east: 0
     south: 0
     west: 0
-  IntersectionRoad:
-    tileGroup: 0
-    tileUnique: 4
-    rotation: 0
-    north: 0
-    east: 0
-    south: 0
-    west: 0
-  IntersectionRoadFour:
-    tileGroup: 0
-    tileUnique: 5
-    rotation: 0
-    north: 0
-    east: 0
-    south: 0
-    west: 0
-  EndRoad:
-    tileGroup: 0
-    tileUnique: 6
-    rotation: 0
-    north: 0
-    east: 0
-    south: 0
-    west: 0
-  Tower:
-    tileGroup: 0
-    tileUnique: 1
-    rotation: 0
-    north: 0
-    east: 0
-    south: 0
-    west: 0
-  Crater:
+  TowerMesh:
     tileGroup: 0
     tileUnique: 0
     rotation: 0
@@ -527,7 +515,15 @@ MonoBehaviour:
     east: 0
     south: 0
     west: 0
-  OldVerticalRoad:
+  CraterTerrain:
+    tileGroup: 0
+    tileUnique: 0
+    rotation: 0
+    north: 0
+    east: 0
+    south: 0
+    west: 0
+  OldRoadTerrain:
     tileGroup: 0
     tileUnique: 0
     rotation: 0
@@ -543,31 +539,7 @@ MonoBehaviour:
     east: 0
     south: 0
     west: 0
-  OldIntersectionRoad:
-    tileGroup: 0
-    tileUnique: 4
-    rotation: 0
-    north: 0
-    east: 0
-    south: 0
-    west: 0
-  OldIntersectionRoadFour:
-    tileGroup: 0
-    tileUnique: 5
-    rotation: 0
-    north: 0
-    east: 0
-    south: 0
-    west: 0
-  OldEndRoad:
-    tileGroup: 0
-    tileUnique: 6
-    rotation: 0
-    north: 0
-    east: 0
-    south: 0
-    west: 0
-  OldCrater:
+  OldCraterTerrain:
     tileGroup: 0
     tileUnique: 0
     rotation: 0
@@ -575,7 +547,7 @@ MonoBehaviour:
     east: 0
     south: 0
     west: 0
-  OldTower:
+  OldTowerMesh:
     tileGroup: 0
     tileUnique: 0
     rotation: 0
@@ -598,14 +570,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 128bb641f6f0ceb4db56ac35ea1f6f85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveFunctionCollapse
-  TileCrater: {fileID: 7831274911145678476, guid: 18e8a2dbffe70f741a00583b34c09bb2, type: 3}
-  TileStriaght: {fileID: 8990725354041382518, guid: 0f9b16ce26bd63441b822eb21dd930fc, type: 3}
-  TileIntersection: {fileID: 7655350718617791159, guid: bd23887938b03fa40a2df51a7115e940, type: 3}
-  TileIntersectionFour: {fileID: 931497229943082564, guid: df545e6cd84cf314c980f2005d16d291, type: 3}
-  TileEndRoad: {fileID: 931497229943082564, guid: df545e6cd84cf314c980f2005d16d291, type: 3}
-  TileTower: {fileID: 669252206631391357, guid: 8393766f4c76ec743a54c0f29ee4f921, type: 3}
-  TileElbowRight: {fileID: 7168488413862754211, guid: c189c0bcc3cf3354eba2674d47bdcc88, type: 3}
-  TileFlat: {fileID: 2840485472594701186, guid: 8cb177fbbdd184246b7396ad3716cd5f, type: 3}
+  CraterTerrain: {fileID: 2096535496387830441, guid: c55eee9a287601442a421a0e73c4db0f, type: 3}
+  TileStriaght: {fileID: 2297593264093818434, guid: f04ea4119c16ade48b631e3db3226d91, type: 3}
+  TowerMesh: {fileID: 3163962838943600496, guid: cfac548203e2dbf46b0b0ffc1443d473, type: 3}
+  CornerRoad: {fileID: 7768079567357102851, guid: a4e242229930e6e45b5b9dcb02ecf4dc, type: 3}
+  TileFlat: {fileID: 5620886680506858042, guid: 622e50433b624424f80fccdff96ed976, type: 3}
   collapseTest: {fileID: 945633447}
 --- !u!4 &945633449
 Transform:
@@ -622,6 +591,131 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1483620919
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11.492294
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00000069323164
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -41.82106
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -8936418756400385434, guid: 71ca6322539cab6499953b93777270c1, type: 3}
+    - target: {fileID: 919132149155446097, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_Name
+      value: MeshSave
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 120956000}
+  m_SourcePrefab: {fileID: 100100000, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
+--- !u!1001 &246875765458628125
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5620886680506858042, guid: 622e50433b624424f80fccdff96ed976, type: 3}
+      propertyPath: m_Name
+      value: Tile_Terrain
+      objectReference: {fileID: 0}
+    - target: {fileID: 5868944371353551226, guid: 622e50433b624424f80fccdff96ed976, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -14.54872
+      objectReference: {fileID: 0}
+    - target: {fileID: 5868944371353551226, guid: 622e50433b624424f80fccdff96ed976, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00000020355986
+      objectReference: {fileID: 0}
+    - target: {fileID: 5868944371353551226, guid: 622e50433b624424f80fccdff96ed976, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -19.47464
+      objectReference: {fileID: 0}
+    - target: {fileID: 5868944371353551226, guid: 622e50433b624424f80fccdff96ed976, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5868944371353551226, guid: 622e50433b624424f80fccdff96ed976, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5868944371353551226, guid: 622e50433b624424f80fccdff96ed976, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5868944371353551226, guid: 622e50433b624424f80fccdff96ed976, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5868944371353551226, guid: 622e50433b624424f80fccdff96ed976, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5868944371353551226, guid: 622e50433b624424f80fccdff96ed976, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5868944371353551226, guid: 622e50433b624424f80fccdff96ed976, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 622e50433b624424f80fccdff96ed976, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -630,3 +724,5 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 945633449}
+  - {fileID: 1483620919}
+  - {fileID: 246875765458628125}

@@ -4,13 +4,10 @@ using UnityEngine;
 
 public class WaveFunctionCollapse : MonoBehaviour
 {
-    public GameObject TileCrater;
+    public GameObject CraterTerrain;
     public GameObject TileStriaght;
-    public GameObject TileIntersection;
-    public GameObject TileIntersectionFour;
-    public GameObject TileEndRoad;
-    public GameObject TileTower;
-    public GameObject TileElbowRight;
+    public GameObject TowerMesh;
+    public GameObject CornerRoad;
     public GameObject TileFlat;
 
     GameObject tileGenerated;
@@ -37,26 +34,17 @@ public class WaveFunctionCollapse : MonoBehaviour
                     case TileUnique.terrain:
                         tileGenerated = TileFlat;
                         break;
-                    case TileUnique.roadIntersectionFour:
-                        tileGenerated = TileIntersectionFour;
-                        break;
                     case TileUnique.crater:
-                        tileGenerated = TileCrater;
+                        tileGenerated = CraterTerrain;
                         break;
                     case TileUnique.roadStraight:
                         tileGenerated = TileStriaght;
                         break;
                     case TileUnique.roadCorner:
-                        tileGenerated = TileElbowRight;
-                        break;
-                    case TileUnique.roadIntersection:
-                        tileGenerated = TileIntersection;
+                        tileGenerated = CornerRoad;
                         break;
                     case TileUnique.tower:
-                        tileGenerated = TileTower;
-                        break;
-                    case TileUnique.roadEnd:
-                        tileGenerated = TileEndRoad;
+                        tileGenerated = TowerMesh;
                         break;
                     default:
 
