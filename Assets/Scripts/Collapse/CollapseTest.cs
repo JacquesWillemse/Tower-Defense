@@ -20,6 +20,17 @@ public class CollapseTest : MonoBehaviour
     public TileType TowerMesh;
     public TileType CraterTerrain;
 
+
+    public TileType RoadRoad;
+    public TileType CornerRoadRoad;
+    public TileType TowerRoad;
+    public TileType CraterRoad;
+
+    public TileType OldRoadRoad;
+    public TileType OldCornerRoadRoad;
+    public TileType OldTowerRoad;
+    public TileType OldCraterRoad;
+
     //keeps info of initial tiles that have the same ID value for each side
     public TileType OldRoadTerrain;
     public TileType OldCornerRoad;
@@ -29,6 +40,7 @@ public class CollapseTest : MonoBehaviour
     //this list gets filled with all the possible tiles a cell can be as well as their rotated varients where relevent 
     public List<TileType> allPossibleTiles = new List<TileType>();
     public List<TileType> roadPossibilities = new List<TileType>();
+    public List<TileType> navmeshRoad = new List<TileType>();
 
     //determines the size of the grid, it will be a square of whatever value is selected
     public int gridSize;
@@ -86,6 +98,9 @@ public class CollapseTest : MonoBehaviour
         TowerMesh = PopulateTile(rotationNorth,TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE);
         OldTowerMesh = TowerMesh;
 
+        TowerRoad = PopulateTile(rotationNorth, TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE);
+        OldTowerRoad = TowerRoad;
+
         for (int i = 0; i < 4; i++)
         {
 
@@ -99,28 +114,47 @@ public class CollapseTest : MonoBehaviour
 
                     CornerRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadCorner, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE, TERRAIN_EDGE);
                     OldCornerRoad = CornerRoad;
+                    CornerRoadRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadCorner, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE, TERRAIN_EDGE);
+                    OldCornerRoadRoad = CornerRoadRoad;
 
                     TowerMesh = PopulateTile(rotationNorth, TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE);
                     OldTowerMesh = TowerMesh;
+                    TowerRoad = PopulateTile(rotationNorth, TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE);
+                    OldTowerRoad = TowerRoad;
 
                     CraterTerrain = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.crater, TERRAIN_EDGE, ROAD_EDGE, TERRAIN_EDGE, TERRAIN_EDGE);
                     OldCraterTerrain = CraterTerrain;
+                    CraterRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.crater, TERRAIN_EDGE, ROAD_EDGE, TERRAIN_EDGE, TERRAIN_EDGE);
+                    OldCraterRoad = CraterRoad;
                     break;
                 case 1:
                     RoadTerrain = ReCalculateRotation(OldRoadTerrain, rotationEast);
                     CornerRoad = ReCalculateRotation(OldCornerRoad, rotationEast);
                     TowerMesh = ReCalculateRotation(OldTowerMesh, rotationEast);
                     CraterTerrain = ReCalculateRotation(OldCraterTerrain, rotationEast);
+
+                    RoadRoad = ReCalculateRotation(OldRoadRoad, rotationEast);
+                    CornerRoadRoad = ReCalculateRotation(OldCornerRoadRoad, rotationEast);
+                    TowerRoad = ReCalculateRotation(OldTowerRoad, rotationEast);
+                    CraterRoad = ReCalculateRotation(OldCraterRoad, rotationEast);
                     break;
                 case 2:
                     CornerRoad = ReCalculateRotation(OldCornerRoad, rotationWest);
                     TowerMesh = ReCalculateRotation(OldTowerMesh, rotationWest);
                     CraterTerrain = ReCalculateRotation(OldCraterTerrain, rotationWest);
+
+                    CornerRoadRoad = ReCalculateRotation(OldCornerRoadRoad, rotationWest);
+                    TowerRoad = ReCalculateRotation(OldTowerRoad, rotationWest);
+                    CraterRoad = ReCalculateRotation(OldCraterRoad, rotationWest);
                     break;
                 case 3:
                     CornerRoad = ReCalculateRotation(OldCornerRoad, rotationSouth);
                     TowerMesh = ReCalculateRotation(OldTowerMesh, rotationSouth);
                     CraterTerrain = ReCalculateRotation(OldCraterTerrain, rotationSouth);
+
+                    CornerRoadRoad = ReCalculateRotation(OldCornerRoadRoad, rotationSouth);
+                    TowerRoad = ReCalculateRotation(OldTowerRoad, rotationSouth);
+                    CraterRoad = ReCalculateRotation(OldCraterRoad, rotationSouth);
                     break;
                 default:
 
@@ -132,9 +166,11 @@ public class CollapseTest : MonoBehaviour
                 //for the opposite axis
                 //allPossibleTiles.Add(verticalRoad);
                 roadPossibilities.Add(RoadTerrain);
+                navmeshRoad.Add(RoadRoad);
             }
             //allPossibleTiles.Add(CornerRoad);
             roadPossibilities.Add(CornerRoad);
+            navmeshRoad.Add(CornerRoadRoad);
             //allPossibleTiles.Add(EndRoad);
             //allPossibleTiles.Add(Crater);
             //allPossibleTiles.Add(Tower);
@@ -373,6 +409,7 @@ public class CollapseTest : MonoBehaviour
         {
             // pass on the gridcell of all collapsed tiles to be generated 
             waveFunctionCollapse.collapseTest = this;
+            waveFunctionCollapse.GenerateRoadMeshes();
             waveFunctionCollapse.GenerateMesh();
         }
 

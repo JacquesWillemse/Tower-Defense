@@ -16,7 +16,12 @@ public class CallFromJSON : MonoBehaviour
         Tile_Road_Terrain,
         Tile_CornerRoad_Terrain,
         Tile_Tower_Tower,
-        Tile_Terrain
+        Tile_Terrain,
+
+        Tile_RoadRoad,
+        TileCornerRoadRoad,
+        CraterRoad,
+        TowerRoad
     }
 
 

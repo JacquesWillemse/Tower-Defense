@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.AI.Navigation;
+using UnityEngine.AI;
 
 public class WaveFunctionCollapse : MonoBehaviour
 {
@@ -10,11 +12,18 @@ public class WaveFunctionCollapse : MonoBehaviour
     public GameObject CornerRoad;
     public GameObject TileFlat;
 
+    public GameObject CraterRoad;
+    public GameObject RoadRoad;
+    public GameObject TowerRoad;
+    public GameObject CornerRoadRoad;
+
     GameObject tileGenerated;
 
     TileUnique tileUnique;
 
     public CollapseTest collapseTest;
+
+    public NavMeshSurface navMeshSurface;
 
     public void GenerateMesh()
     {
@@ -58,6 +67,52 @@ public class WaveFunctionCollapse : MonoBehaviour
                 }
             }
         }
+    }
+
+    public void GenerateRoadMeshes()
+    {
+        for (int i = 0; i < collapseTest.gridSize; i++)
+        {
+            tileGenerated = null;
+            for (int j = 0; j < collapseTest.gridSize; j++)
+            {
+                tileGenerated = null;
+                Vector3 location = new Vector3(-j * 2f, 0f, -i * 2f);
+                TileType selectedTile = collapseTest.grid[i, j].possibleTiles[0];
+                tileUnique = selectedTile.tileUnique;
+
+
+                switch (tileUnique)
+                {
+                    case TileUnique.terrain:
+                        tileGenerated = TileFlat;
+                        break;
+                    case TileUnique.crater:
+                        tileGenerated = CraterRoad;
+                        break;
+                    case TileUnique.roadStraight:
+                        tileGenerated = RoadRoad;
+                        break;
+                    case TileUnique.roadCorner:
+                        tileGenerated = CornerRoadRoad;
+                        break;
+                    case TileUnique.tower:
+                        tileGenerated = TowerRoad;
+                        break;
+                    default:
+
+                        break;
+                }
+
+                if (tileGenerated != null && tileGenerated != TileFlat)
+                {
+                    Quaternion tileRotation = Rotation(selectedTile.rotation);
+                    Instantiate(tileGenerated, transform.TransformPoint(location), transform.rotation * tileRotation);
+                }
+            }
+        }
+        navMeshSurface.BuildNavMesh();
+        Debug.Log($"NavMesh triangulation count: {NavMesh.CalculateTriangulation().vertices.Length}");
     }
 
     public Quaternion Rotation(int rotationValue)
