@@ -6,12 +6,17 @@ using UnityEngine.AI;
 
 public class WaveFunctionCollapse : MonoBehaviour
 {
+    //RoadTerrain
     public GameObject CraterTerrain;
-    public GameObject TileStriaght;
-    public GameObject TowerMesh;
-    public GameObject CornerRoad;
-    public GameObject TileFlat;
+    public GameObject RoadStraightTerrain;
+    public GameObject TowerTerrain;
+    public GameObject CornerRoadTerrain;
 
+    //Terrain
+    public GameObject Tile_Terrain_VarientA_Full;
+    public GameObject Tile_Terrain_VarientB_Full;
+
+    //Road Surface
     public GameObject CraterRoad;
     public GameObject RoadRoad;
     public GameObject TowerRoad;
@@ -40,20 +45,23 @@ public class WaveFunctionCollapse : MonoBehaviour
 
                 switch (tileUnique)
                 {
-                    case TileUnique.terrain:
-                        tileGenerated = TileFlat;
+                    case TileUnique.Tile_Terrain_VarientA_Full:
+                        tileGenerated = Tile_Terrain_VarientA_Full;
+                        break;
+                    case TileUnique.Tile_Terrain_VarientB_Full:
+                        tileGenerated = Tile_Terrain_VarientB_Full;
                         break;
                     case TileUnique.crater:
                         tileGenerated = CraterTerrain;
                         break;
                     case TileUnique.roadStraight:
-                        tileGenerated = TileStriaght;
+                        tileGenerated = RoadStraightTerrain;
                         break;
                     case TileUnique.roadCorner:
-                        tileGenerated = CornerRoad;
+                        tileGenerated = CornerRoadTerrain;
                         break;
                     case TileUnique.tower:
-                        tileGenerated = TowerMesh;
+                        tileGenerated = TowerTerrain;
                         break;
                     default:
 
@@ -84,9 +92,6 @@ public class WaveFunctionCollapse : MonoBehaviour
 
                 switch (tileUnique)
                 {
-                    case TileUnique.terrain:
-                        tileGenerated = TileFlat;
-                        break;
                     case TileUnique.crater:
                         tileGenerated = CraterRoad;
                         break;
@@ -104,7 +109,7 @@ public class WaveFunctionCollapse : MonoBehaviour
                         break;
                 }
 
-                if (tileGenerated != null && tileGenerated != TileFlat)
+                if (tileGenerated != null && tileGenerated != RoadStraightTerrain)
                 {
                     Quaternion tileRotation = Rotation(selectedTile.rotation);
                     Instantiate(tileGenerated, transform.TransformPoint(location), transform.rotation * tileRotation);

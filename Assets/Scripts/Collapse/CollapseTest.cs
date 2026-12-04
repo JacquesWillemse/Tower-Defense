@@ -14,7 +14,9 @@ public class CollapseTest : MonoBehaviour
     //2D array that copies reserves space for future path generation to avoid contradictions and not interfere with the WFC outcome
     public RoadCellOccupations[,] tempGrid;
     //The current variation of possible tiles
-    public TileType TerrainTile;
+    public TileType Terrain_Varient_A_Full;
+    public TileType Terrain_Varient_B_Full;
+
     public TileType RoadTerrain;
     public TileType CornerRoad;
     public TileType TowerMesh;
@@ -47,7 +49,8 @@ public class CollapseTest : MonoBehaviour
 
     //Tile ID's of prefabs
     int ROAD_EDGE = 2;
-    int TERRAIN_EDGE = 1;
+    int TERRAIN_EDGE_A = 1;
+    int TERRAIN_EDGE_B = 3;
 
     //rotation values of tiles to change the tile IDs to match the change the rotation made
     int rotationNorth = 0;
@@ -94,11 +97,12 @@ public class CollapseTest : MonoBehaviour
     {
         //creates a tile template for Tiles that have the same IDs for every side
         //gives its initial rotation, what parent group it belongs to, the unique tile name, and then assigns the Tile Id's to every side to use in future
-        TerrainTile = PopulateTile(rotationNorth, TileParentGroup.Terrain, TileUnique.terrain, TERRAIN_EDGE, TERRAIN_EDGE, TERRAIN_EDGE, TERRAIN_EDGE);
-        TowerMesh = PopulateTile(rotationNorth,TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE);
+        Terrain_Varient_A_Full = PopulateTile(rotationNorth, TileParentGroup.Terrain, TileUnique.Tile_Terrain_VarientA_Full, TERRAIN_EDGE_A, TERRAIN_EDGE_A, TERRAIN_EDGE_A, TERRAIN_EDGE_A);
+        Terrain_Varient_B_Full = PopulateTile(rotationNorth, TileParentGroup.Terrain, TileUnique.Tile_Terrain_VarientB_Full, TERRAIN_EDGE_B, TERRAIN_EDGE_B, TERRAIN_EDGE_B, TERRAIN_EDGE_B);
+        TowerMesh = PopulateTile(rotationNorth,TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE_A, ROAD_EDGE, ROAD_EDGE);
         OldTowerMesh = TowerMesh;
 
-        TowerRoad = PopulateTile(rotationNorth, TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE);
+        TowerRoad = PopulateTile(rotationNorth, TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE_A, ROAD_EDGE, ROAD_EDGE);
         OldTowerRoad = TowerRoad;
 
         for (int i = 0; i < 4; i++)
@@ -109,22 +113,22 @@ public class CollapseTest : MonoBehaviour
                 //creates a tile template for Tiles that have different ID's when rotated
                 //gives its initial rotation, what parent group it belongs to, the unique tile name, and then assigns the Tile Id's to every side
                 case 0:
-                    RoadTerrain = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadStraight, TERRAIN_EDGE, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE);
+                    RoadTerrain = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadStraight, TERRAIN_EDGE_A, ROAD_EDGE, TERRAIN_EDGE_A, ROAD_EDGE);
                     OldRoadTerrain = RoadTerrain;
 
-                    CornerRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadCorner, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE, TERRAIN_EDGE);
+                    CornerRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadCorner, TERRAIN_EDGE_A, ROAD_EDGE, ROAD_EDGE, TERRAIN_EDGE_A);
                     OldCornerRoad = CornerRoad;
-                    CornerRoadRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadCorner, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE, TERRAIN_EDGE);
+                    CornerRoadRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadCorner, TERRAIN_EDGE_A, ROAD_EDGE, ROAD_EDGE, TERRAIN_EDGE_A);
                     OldCornerRoadRoad = CornerRoadRoad;
 
-                    TowerMesh = PopulateTile(rotationNorth, TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE);
+                    TowerMesh = PopulateTile(rotationNorth, TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE_A, ROAD_EDGE, ROAD_EDGE);
                     OldTowerMesh = TowerMesh;
-                    TowerRoad = PopulateTile(rotationNorth, TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE, ROAD_EDGE, ROAD_EDGE);
+                    TowerRoad = PopulateTile(rotationNorth, TileParentGroup.Tower, TileUnique.tower, ROAD_EDGE, TERRAIN_EDGE_A, ROAD_EDGE, ROAD_EDGE);
                     OldTowerRoad = TowerRoad;
 
-                    CraterTerrain = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.crater, TERRAIN_EDGE, ROAD_EDGE, TERRAIN_EDGE, TERRAIN_EDGE);
+                    CraterTerrain = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.crater, TERRAIN_EDGE_A, ROAD_EDGE, TERRAIN_EDGE_A, TERRAIN_EDGE_A);
                     OldCraterTerrain = CraterTerrain;
-                    CraterRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.crater, TERRAIN_EDGE, ROAD_EDGE, TERRAIN_EDGE, TERRAIN_EDGE);
+                    CraterRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.crater, TERRAIN_EDGE_A, ROAD_EDGE, TERRAIN_EDGE_A, TERRAIN_EDGE_A);
                     OldCraterRoad = CraterRoad;
                     break;
                 case 1:
@@ -168,16 +172,12 @@ public class CollapseTest : MonoBehaviour
                 roadPossibilities.Add(RoadTerrain);
                 navmeshRoad.Add(RoadRoad);
             }
-            //allPossibleTiles.Add(CornerRoad);
             roadPossibilities.Add(CornerRoad);
             navmeshRoad.Add(CornerRoadRoad);
-            //allPossibleTiles.Add(EndRoad);
-            //allPossibleTiles.Add(Crater);
-            //allPossibleTiles.Add(Tower);
         }
         //adds the tile to the list of possible tiles
-        allPossibleTiles.Add(TerrainTile);
-        //allPossibleTiles.Add(IntersectionRoadFour);
+        allPossibleTiles.Add(Terrain_Varient_A_Full);
+        allPossibleTiles.Add(Terrain_Varient_B_Full);
 
         //instantiates a new GridCell class, squared from gridsize
         grid = new GridCell[gridSize, gridSize];
@@ -547,13 +547,14 @@ public class CollapseTest : MonoBehaviour
 
         //gets the size of a 3rd of the grid
         int gridThrird = gridSize / 3;
+        int buffer = 2;
 
         if (row == 2 && column == 2)
         {
             int TowerRotationVal = UnityEngine.Random.Range(1, 5);
 
-            POECoordinates[0] = UnityEngine.Random.Range(gridThrird, gridSize - gridThrird);
-            POECoordinates[1] = UnityEngine.Random.Range(gridThrird, gridSize - gridThrird);
+            POECoordinates[0] = UnityEngine.Random.Range(gridThrird + buffer, gridSize - gridThrird - buffer);
+            POECoordinates[1] = UnityEngine.Random.Range(gridThrird + buffer, gridSize - gridThrird - buffer);
 
             switch (TowerRotationVal)
             {
@@ -591,13 +592,13 @@ public class CollapseTest : MonoBehaviour
             switch (row)
             {
                 case 1:
-                    POECoordinates[0] = UnityEngine.Random.Range(1 , gridThrird );
+                    POECoordinates[0] = UnityEngine.Random.Range(1 , gridThrird - buffer);
                     break;
                 case 2:
-                    POECoordinates[0] = UnityEngine.Random.Range(gridThrird + 1 , gridSize - gridThrird );
+                    POECoordinates[0] = UnityEngine.Random.Range(gridThrird + 1 , gridSize - gridThrird - buffer);
                     break;
                 case 3:
-                    POECoordinates[0] = UnityEngine.Random.Range(gridSize - gridThrird + 1 , gridSize );
+                    POECoordinates[0] = UnityEngine.Random.Range(gridSize - gridThrird + 1 , gridSize - buffer);
                     break;
                 default:
                     break;
@@ -605,13 +606,13 @@ public class CollapseTest : MonoBehaviour
             switch (column)
             {
                 case 1:
-                    POECoordinates[1] = UnityEngine.Random.Range(1 , gridThrird );
+                    POECoordinates[1] = UnityEngine.Random.Range(1 , gridThrird  - buffer);
                     break;
                 case 2:
-                    POECoordinates[1] = UnityEngine.Random.Range(gridThrird + 1 , gridSize - gridThrird );
+                    POECoordinates[1] = UnityEngine.Random.Range(gridThrird + 1 , gridSize - gridThrird  - buffer);
                     break;
                 case 3:
-                    POECoordinates[1] = UnityEngine.Random.Range(gridSize - gridThrird + 1 , gridSize );
+                    POECoordinates[1] = UnityEngine.Random.Range(gridSize - gridThrird + 1 , gridSize - buffer);
                     break;
                 default:
                     break;
@@ -709,13 +710,6 @@ public class CollapseTest : MonoBehaviour
             default:
                 break;
         }
-        Debug.Log($"Tower Rotation: {towerRotation}");
-        Debug.Log($"Crater One Region: {craterOneGridCoordinates}");
-        Debug.Log($"Crater Two Region: {craterTwoGridCoordinates}");
-        Debug.Log($"Crater Three Region: {craterThreeGridCoordinates}");
-        Debug.Log($"Tower position: {towerGridCoordinates}");
-        Debug.Log($"CraterOne position: {craterOneGridCoordinates}");
-        Debug.Log($"CraterOne tower connection: {craterOneTowerConnection}");
 
         craterOneTowerConnection = CalculateEndPointLocation(towerGridCoordinates.x,towerGridCoordinates.y, towerDirection, CraterID.CraterOne);
         craterTwoTowerConnection = CalculateEndPointLocation(towerGridCoordinates.x,towerGridCoordinates.y, towerDirection, CraterID.CraterTwo);
@@ -876,24 +870,6 @@ public class CollapseTest : MonoBehaviour
         craterTwoPath.roadGridCoordinates = new List<Vector2Int>();
         craterThreePath.roadGridCoordinates = new List<Vector2Int>();
 
-        //Debug.Log("Crater ID: " + craterOnePath.craterID);
-        //Debug.Log("Crater location: " + craterOnePath.parentCraterLocation);
-        //Debug.Log("Tower Connection location: " + craterOnePath.towerConnectionLocation);
-        //Debug.Log("Tower Hookup direction: " + craterOnePath.towerHookupDirection);
-        //Debug.Log("Amount road pieces : " + craterOnePath.roadGridCoordinates.Count);
-        //Debug.Log("tower location : " + towerGridCoordinates);
-
-        //Debug.Log("Crater ID: " + craterTwoPath.craterID);
-        //Debug.Log("Crater location: " + craterTwoPath.parentCraterLocation);
-        //Debug.Log("Tower Connection location: " + craterTwoPath.towerConnectionLocation);
-        //Debug.Log("Tower Hookup direction: " + craterTwoPath.towerHookupDirection);
-        //Debug.Log("Amount road pieces : " + craterTwoPath.roadGridCoordinates.Count);
-
-        //Debug.Log("Crater ID: " + craterThreePath.craterID);
-        //Debug.Log("Crater location: " + craterThreePath.parentCraterLocation);
-        //Debug.Log("Tower Connection location: " + craterThreePath.towerConnectionLocation);
-        //Debug.Log("Tower Hookup direction: " + craterThreePath.towerHookupDirection);
-        //Debug.Log("Amount road pieces : " + craterThreePath.roadGridCoordinates.Count);
     }
 
     public void PopulateTempGrid()
@@ -982,7 +958,6 @@ public class CollapseTest : MonoBehaviour
         }
 
         Debug.Log($"{craterID} first road position: {addedTile}");
-
         //open list is for nodes not evaluated yet
         List<PathfindingNode> openList = new List<PathfindingNode>();
         //closed list is for nodes evaluated
@@ -996,7 +971,9 @@ public class CollapseTest : MonoBehaviour
         firstNode.fCost = firstNode.gCost + firstNode.hCost;
         openList.Add(firstNode);
         PathfindingNode currentNode = new PathfindingNode();
+
         bool pathFound = false;
+        bool POIAdded = false;
 
         while (openList.Count != 0)
         {
@@ -1016,6 +993,14 @@ public class CollapseTest : MonoBehaviour
             if(currentNode.currentGridPos == endPoint)
             {
                 pathFound = true;
+
+                if (!POIAdded)
+                {
+                    PathfindingNode chosenPOITile = openList[UnityEngine.Random.Range(0, openList.Count())];
+                    tempGrid[chosenPOITile.currentGridPos.x, chosenPOITile.currentGridPos.y] = RoadCellOccupations.POI;
+                }
+                POIAdded = true;
+
                 break;
             }
             List<Vector2Int> neighbourTiles = ListAllNeighbours(currentNode.currentGridPos);
@@ -1220,7 +1205,7 @@ public class CollapseTest : MonoBehaviour
                 case Direction.east:
                     for (int j = 0; j < wfcRoadPiece.Count; j++)
                     {
-                        if (wfcRoadPiece[j].east == TERRAIN_EDGE)
+                        if (wfcRoadPiece[j].east == TERRAIN_EDGE_A)
                         {
                             wfcRoadPiece.Remove(wfcRoadPiece[j]);
                             j--;
@@ -1230,7 +1215,7 @@ public class CollapseTest : MonoBehaviour
                 case Direction.west:
                     for (int j = 0; j < wfcRoadPiece.Count; j++)
                     {
-                        if (wfcRoadPiece[j].west == TERRAIN_EDGE)
+                        if (wfcRoadPiece[j].west == TERRAIN_EDGE_A)
                         {
                             wfcRoadPiece.Remove(wfcRoadPiece[j]);
                             j--;
@@ -1240,7 +1225,7 @@ public class CollapseTest : MonoBehaviour
                 case Direction.north:
                     for (int j = 0; j < wfcRoadPiece.Count; j++)
                     {
-                        if (wfcRoadPiece[j].north == TERRAIN_EDGE)
+                        if (wfcRoadPiece[j].north == TERRAIN_EDGE_A)
                         {
                             wfcRoadPiece.Remove(wfcRoadPiece[j]);
                             j--;
@@ -1250,7 +1235,7 @@ public class CollapseTest : MonoBehaviour
                 case Direction.south:
                     for (int j = 0; j < wfcRoadPiece.Count; j++)
                     {
-                        if (wfcRoadPiece[j].south == TERRAIN_EDGE)
+                        if (wfcRoadPiece[j].south == TERRAIN_EDGE_A)
                         {
                             wfcRoadPiece.Remove(wfcRoadPiece[j]);
                             j--;

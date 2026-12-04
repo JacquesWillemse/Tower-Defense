@@ -9,5 +9,6 @@ public enum TileUnique
     roadIntersection,
     roadIntersectionFour,
     roadEnd,
-    terrain
+    Tile_Terrain_VarientA_Full,
+    Tile_Terrain_VarientB_Full
 }

@@ -138,7 +138,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeshReverseEngineer
   meshFilter: {fileID: 0}
   renderer: {fileID: 0}
-  MeshName: TowerRoad
+  MeshName: Tile_Terrain_VarientB_Full
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -483,7 +483,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollapseTest
   waveFunctionCollapse: {fileID: 945633448}
-  TerrainTile:
+  Terrain_Varient_A_Full:
+    tileGroup: 0
+    tileUnique: 0
+    rotation: 0
+    north: 0
+    east: 0
+    south: 0
+    west: 0
+  Terrain_Varient_B_Full:
     tileGroup: 0
     tileUnique: 0
     rotation: 0
@@ -622,7 +630,7 @@ MonoBehaviour:
   allPossibleTiles: []
   roadPossibilities: []
   navmeshRoad: []
-  gridSize: 30
+  gridSize: 20
 --- !u!114 &945633448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -636,10 +644,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveFunctionCollapse
   CraterTerrain: {fileID: 2096535496387830441, guid: c55eee9a287601442a421a0e73c4db0f, type: 3}
-  TileStriaght: {fileID: 2297593264093818434, guid: f04ea4119c16ade48b631e3db3226d91, type: 3}
-  TowerMesh: {fileID: 3163962838943600496, guid: cfac548203e2dbf46b0b0ffc1443d473, type: 3}
-  CornerRoad: {fileID: 7768079567357102851, guid: a4e242229930e6e45b5b9dcb02ecf4dc, type: 3}
-  TileFlat: {fileID: 5620886680506858042, guid: 622e50433b624424f80fccdff96ed976, type: 3}
+  RoadStraightTerrain: {fileID: 2297593264093818434, guid: f04ea4119c16ade48b631e3db3226d91, type: 3}
+  TowerTerrain: {fileID: 3163962838943600496, guid: cfac548203e2dbf46b0b0ffc1443d473, type: 3}
+  CornerRoadTerrain: {fileID: 7768079567357102851, guid: a4e242229930e6e45b5b9dcb02ecf4dc, type: 3}
+  Tile_Terrain_VarientA_Full: {fileID: 9162956797777487982, guid: 3d67073c76c1e9946a49ccdf4098b2e2, type: 3}
+  Tile_Terrain_VarientB_Full: {fileID: 3868675191255876974, guid: f30a632090d709b499a605bde52c3bf1, type: 3}
   CraterRoad: {fileID: 919132149155446097, guid: c342c004403d77840a81eacc2721dd83, type: 3}
   RoadRoad: {fileID: 3163962838943600496, guid: 8c0c702bd38229b41af4d964b60ef570, type: 3}
   TowerRoad: {fileID: 4063458290730736984, guid: 762043ef3f6b27141b83c826e579fd05, type: 3}
@@ -698,7 +707,7 @@ MonoBehaviour:
   m_LayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_UseGeometry: 1
+  m_UseGeometry: 0
   m_DefaultArea: 0
   m_GenerateLinks: 0
   m_IgnoreNavMeshAgent: 1
@@ -814,7 +823,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 036c7e2e0dec9544583c7470d3ea8847, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

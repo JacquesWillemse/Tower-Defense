@@ -18,6 +18,10 @@ public class CallFromJSON : MonoBehaviour
         Tile_Tower_Tower,
         Tile_Terrain,
 
+        //Terrain Meshes
+        Tile_Terrain_VarientA_Full,
+        Tile_Terrain_VarientB_Full,
+
         Tile_RoadRoad,
         TileCornerRoadRoad,
         CraterRoad,
