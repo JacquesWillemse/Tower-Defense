@@ -130,7 +130,7 @@ MonoBehaviour:
   selectedFile: 12
   meshFilter: {fileID: 3357569884353651130}
   renderer: {fileID: 4703539959290192238}
-  mainTexture: {fileID: 2800000, guid: d7924ece7df4a724981ac41464b0d2ab, type: 3}
+  mainTexture: {fileID: 2800000, guid: bb3fa4ab62e1af5448fa00b395e229a5, type: 3}
   mesh: {fileID: 0}
   vertices: []
   triangles: 
@@ -138,6 +138,7 @@ MonoBehaviour:
   uv: []
   tangents: []
   colors: []
+  Texture: {fileID: 0}
 --- !u!114 &7817204911120356611
 MonoBehaviour:
   m_ObjectHideFlags: 0
