@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.LightTransport;
 
 public class CollapseTest : MonoBehaviour
 {
@@ -16,6 +17,10 @@ public class CollapseTest : MonoBehaviour
     //The current variation of possible tiles
     public TileType Terrain_Varient_A_Full;
     public TileType Terrain_Varient_B_Full;
+    public TileType Tile_Terrain_VarientA_Tri_VarientB_Single;
+    public TileType Tile_Terrain_VarientB_Tri_VarientA_Single;
+    public TileType Tile_Terrain_VarientA_Double_VarientB_Double;
+    public TileType Tile_Terrain_VarientB_Curve_VarientA_Curve;
 
     public TileType RoadTerrain;
     public TileType CornerRoad;
@@ -27,6 +32,12 @@ public class CollapseTest : MonoBehaviour
     public TileType CornerRoadRoad;
     public TileType TowerRoad;
     public TileType CraterRoad;
+
+    public TileType OldTile_Terrain_VarientA_Tri_VarientB_Single;
+    public TileType OldTile_Terrain_VarientB_Tri_VarientA_Single;
+    public TileType OldTile_Terrain_VarientA_Double_VarientB_Double;
+    public TileType OldTile_Terrain_VarientB_Curve_VarientA_Curve;
+
 
     public TileType OldRoadRoad;
     public TileType OldCornerRoadRoad;
@@ -116,6 +127,15 @@ public class CollapseTest : MonoBehaviour
                     RoadTerrain = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadStraight, TERRAIN_EDGE_A, ROAD_EDGE, TERRAIN_EDGE_A, ROAD_EDGE);
                     OldRoadTerrain = RoadTerrain;
 
+                    Tile_Terrain_VarientA_Double_VarientB_Double = PopulateTile(rotationNorth, TileParentGroup.Terrain, TileUnique.Tile_Terrain_VarientA_Double_VarientB_Double, TERRAIN_EDGE_A, TERRAIN_EDGE_B, TERRAIN_EDGE_A, TERRAIN_EDGE_B);
+                    OldTile_Terrain_VarientA_Double_VarientB_Double = Tile_Terrain_VarientA_Double_VarientB_Double;
+                    Tile_Terrain_VarientA_Tri_VarientB_Single = PopulateTile(rotationNorth, TileParentGroup.Terrain, TileUnique.Tile_Terrain_VarientA_Tri_VarientB_Single, TERRAIN_EDGE_A, TERRAIN_EDGE_B, TERRAIN_EDGE_A, TERRAIN_EDGE_A);
+                    OldTile_Terrain_VarientA_Tri_VarientB_Single = Tile_Terrain_VarientA_Tri_VarientB_Single;
+                    Tile_Terrain_VarientB_Tri_VarientA_Single = PopulateTile(rotationNorth, TileParentGroup.Terrain, TileUnique.Tile_Terrain_VarientB_Tri_VarientA_Single, TERRAIN_EDGE_B, TERRAIN_EDGE_A, TERRAIN_EDGE_B, TERRAIN_EDGE_B);
+                    OldTile_Terrain_VarientB_Tri_VarientA_Single = Tile_Terrain_VarientB_Tri_VarientA_Single;
+                    Tile_Terrain_VarientB_Curve_VarientA_Curve = PopulateTile(rotationNorth, TileParentGroup.Terrain, TileUnique.Tile_Terrain_VarientB_Curve_VarientA_Curve, TERRAIN_EDGE_A, TERRAIN_EDGE_A, TERRAIN_EDGE_B, TERRAIN_EDGE_B);
+                    OldTile_Terrain_VarientB_Curve_VarientA_Curve = Tile_Terrain_VarientB_Curve_VarientA_Curve;
+
                     CornerRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadCorner, TERRAIN_EDGE_A, ROAD_EDGE, ROAD_EDGE, TERRAIN_EDGE_A);
                     OldCornerRoad = CornerRoad;
                     CornerRoadRoad = PopulateTile(rotationNorth, TileParentGroup.Road, TileUnique.roadCorner, TERRAIN_EDGE_A, ROAD_EDGE, ROAD_EDGE, TERRAIN_EDGE_A);
@@ -132,6 +152,11 @@ public class CollapseTest : MonoBehaviour
                     OldCraterRoad = CraterRoad;
                     break;
                 case 1:
+                    OldTile_Terrain_VarientA_Tri_VarientB_Single = ReCalculateRotation(OldTile_Terrain_VarientA_Tri_VarientB_Single, rotationEast);
+                    OldTile_Terrain_VarientB_Tri_VarientA_Single = ReCalculateRotation(OldTile_Terrain_VarientB_Tri_VarientA_Single, rotationEast);
+                    OldTile_Terrain_VarientA_Double_VarientB_Double = ReCalculateRotation(OldTile_Terrain_VarientA_Double_VarientB_Double, rotationEast);
+                    OldTile_Terrain_VarientB_Curve_VarientA_Curve = ReCalculateRotation(OldTile_Terrain_VarientB_Curve_VarientA_Curve, rotationEast);
+
                     RoadTerrain = ReCalculateRotation(OldRoadTerrain, rotationEast);
                     CornerRoad = ReCalculateRotation(OldCornerRoad, rotationEast);
                     TowerMesh = ReCalculateRotation(OldTowerMesh, rotationEast);
@@ -143,6 +168,12 @@ public class CollapseTest : MonoBehaviour
                     CraterRoad = ReCalculateRotation(OldCraterRoad, rotationEast);
                     break;
                 case 2:
+                    OldTile_Terrain_VarientA_Tri_VarientB_Single = ReCalculateRotation(OldTile_Terrain_VarientA_Tri_VarientB_Single, rotationWest);
+                    OldTile_Terrain_VarientB_Tri_VarientA_Single = ReCalculateRotation(OldTile_Terrain_VarientB_Tri_VarientA_Single, rotationWest);
+                    OldTile_Terrain_VarientB_Curve_VarientA_Curve = ReCalculateRotation(OldTile_Terrain_VarientB_Curve_VarientA_Curve, rotationWest);
+
+
+
                     CornerRoad = ReCalculateRotation(OldCornerRoad, rotationWest);
                     TowerMesh = ReCalculateRotation(OldTowerMesh, rotationWest);
                     CraterTerrain = ReCalculateRotation(OldCraterTerrain, rotationWest);
@@ -152,6 +183,12 @@ public class CollapseTest : MonoBehaviour
                     CraterRoad = ReCalculateRotation(OldCraterRoad, rotationWest);
                     break;
                 case 3:
+                    Tile_Terrain_VarientA_Tri_VarientB_Single = ReCalculateRotation(OldTile_Terrain_VarientA_Tri_VarientB_Single, rotationSouth);
+                    Tile_Terrain_VarientB_Tri_VarientA_Single = ReCalculateRotation(OldTile_Terrain_VarientB_Tri_VarientA_Single, rotationSouth);
+                    Tile_Terrain_VarientB_Curve_VarientA_Curve = ReCalculateRotation(OldTile_Terrain_VarientB_Curve_VarientA_Curve, rotationSouth);
+
+
+
                     CornerRoad = ReCalculateRotation(OldCornerRoad, rotationSouth);
                     TowerMesh = ReCalculateRotation(OldTowerMesh, rotationSouth);
                     CraterTerrain = ReCalculateRotation(OldCraterTerrain, rotationSouth);
@@ -170,14 +207,19 @@ public class CollapseTest : MonoBehaviour
                 //for the opposite axis
                 //allPossibleTiles.Add(verticalRoad);
                 roadPossibilities.Add(RoadTerrain);
+                allPossibleTiles.Add(OldTile_Terrain_VarientA_Double_VarientB_Double);
                 navmeshRoad.Add(RoadRoad);
             }
             roadPossibilities.Add(CornerRoad);
+            //allPossibleTiles.Add(Tile_Terrain_VarientB_Curve_VarientA_Curve);
             navmeshRoad.Add(CornerRoadRoad);
         }
         //adds the tile to the list of possible tiles
         allPossibleTiles.Add(Terrain_Varient_A_Full);
         allPossibleTiles.Add(Terrain_Varient_B_Full);
+        allPossibleTiles.Add(Tile_Terrain_VarientA_Tri_VarientB_Single);
+        allPossibleTiles.Add(Tile_Terrain_VarientB_Tri_VarientA_Single);
+
 
         //instantiates a new GridCell class, squared from gridsize
         grid = new GridCell[gridSize, gridSize];
@@ -1205,7 +1247,7 @@ public class CollapseTest : MonoBehaviour
                 case Direction.east:
                     for (int j = 0; j < wfcRoadPiece.Count; j++)
                     {
-                        if (wfcRoadPiece[j].east == TERRAIN_EDGE_A)
+                        if (wfcRoadPiece[j].east != ROAD_EDGE)
                         {
                             wfcRoadPiece.Remove(wfcRoadPiece[j]);
                             j--;
@@ -1215,7 +1257,7 @@ public class CollapseTest : MonoBehaviour
                 case Direction.west:
                     for (int j = 0; j < wfcRoadPiece.Count; j++)
                     {
-                        if (wfcRoadPiece[j].west == TERRAIN_EDGE_A)
+                        if (wfcRoadPiece[j].west != ROAD_EDGE)
                         {
                             wfcRoadPiece.Remove(wfcRoadPiece[j]);
                             j--;
@@ -1225,7 +1267,7 @@ public class CollapseTest : MonoBehaviour
                 case Direction.north:
                     for (int j = 0; j < wfcRoadPiece.Count; j++)
                     {
-                        if (wfcRoadPiece[j].north == TERRAIN_EDGE_A)
+                        if (wfcRoadPiece[j].north != ROAD_EDGE)
                         {
                             wfcRoadPiece.Remove(wfcRoadPiece[j]);
                             j--;
@@ -1235,7 +1277,7 @@ public class CollapseTest : MonoBehaviour
                 case Direction.south:
                     for (int j = 0; j < wfcRoadPiece.Count; j++)
                     {
-                        if (wfcRoadPiece[j].south == TERRAIN_EDGE_A)
+                        if (wfcRoadPiece[j].south != ROAD_EDGE)
                         {
                             wfcRoadPiece.Remove(wfcRoadPiece[j]);
                             j--;
@@ -1251,7 +1293,6 @@ public class CollapseTest : MonoBehaviour
         Debug.Log($"Incoming: {incomingDirection}");
         Debug.Log($"Outgoing: {outgoingDirection}");
         Debug.Log($"Remaining pieces: {wfcRoadPiece.Count}");
-
         return (wfcRoadPiece[0]);
     }
 }
