@@ -15,11 +15,6 @@ public class WaveFunctionCollapse : MonoBehaviour
     //Terrain
     public GameObject Tile_Terrain_VarientA_Full;
     public GameObject Tile_Terrain_VarientB_Full;
-    public GameObject Tile_Terrain_VarientA_Tri_VarientB_Single;
-    public GameObject Tile_Terrain_VarientB_Tri_VarientA_Single;
-    public GameObject Tile_Terrain_VarientA_Double_VarientB_Double;
-    public GameObject Tile_Terrain_VarientB_Curve_VarientA_Curve;
-    public GameObject Tile_Road_Terrain_VarientA;
 
     //Road Surface
     public GameObject CraterRoad;
@@ -55,18 +50,6 @@ public class WaveFunctionCollapse : MonoBehaviour
                         break;
                     case TileUnique.Tile_Terrain_VarientB_Full:
                         tileGenerated = Tile_Terrain_VarientB_Full;
-                        break;
-                    case TileUnique.Tile_Terrain_VarientA_Tri_VarientB_Single:
-                        tileGenerated = Tile_Terrain_VarientA_Tri_VarientB_Single;
-                        break;
-                    case TileUnique.Tile_Terrain_VarientB_Tri_VarientA_Single:
-                        tileGenerated = Tile_Terrain_VarientB_Tri_VarientA_Single;
-                        break;
-                    case TileUnique.Tile_Terrain_VarientA_Double_VarientB_Double:
-                        tileGenerated = Tile_Terrain_VarientA_Double_VarientB_Double;
-                        break;
-                    case TileUnique.Tile_Terrain_VarientB_Curve_VarientA_Curve:
-                        tileGenerated = Tile_Terrain_VarientB_Curve_VarientA_Curve;
                         break;
                     case TileUnique.crater:
                         tileGenerated = CraterTerrain;
@@ -134,6 +117,7 @@ public class WaveFunctionCollapse : MonoBehaviour
             }
         }
         navMeshSurface.BuildNavMesh();
+        Debug.Log($"NavMesh triangulation count: {NavMesh.CalculateTriangulation().vertices.Length}");
     }
 
     public Quaternion Rotation(int rotationValue)
