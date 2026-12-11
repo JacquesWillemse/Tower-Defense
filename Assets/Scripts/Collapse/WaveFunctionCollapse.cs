@@ -37,10 +37,10 @@ public class WaveFunctionCollapse : MonoBehaviour
 
     public void GenerateMesh()
     {
-        for (int i = 0; i < collapseTest.gridSize; i++)
+        for (int i = 0; i < collapseTest.gridWidth; i++)
         {
             tileGenerated = null;
-            for (int j = 0; j < collapseTest.gridSize; j++)
+            for (int j = 0; j < collapseTest.gridHeight; j++)
             {
                 tileGenerated = null;
                 Vector3 location = new Vector3(-j * 2f, 0f, -i * 2f);
@@ -96,10 +96,10 @@ public class WaveFunctionCollapse : MonoBehaviour
 
     public void GenerateRoadMeshes()
     {
-        for (int i = 0; i < collapseTest.gridSize; i++)
+        for (int i = 0; i < collapseTest.gridWidth; i++)
         {
             tileGenerated = null;
-            for (int j = 0; j < collapseTest.gridSize; j++)
+            for (int j = 0; j < collapseTest.gridHeight; j++)
             {
                 tileGenerated = null;
                 Vector3 location = new Vector3(-j * 2f, 0f, -i * 2f);

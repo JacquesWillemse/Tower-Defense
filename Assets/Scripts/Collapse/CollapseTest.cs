@@ -57,6 +57,8 @@ public class CollapseTest : MonoBehaviour
 
     //determines the size of the grid, it will be a square of whatever value is selected
     public int gridSize;
+    public int gridWidth;
+    public int gridHeight;  
 
     //Tile ID's of prefabs
     int ROAD_EDGE = 2;
@@ -222,14 +224,14 @@ public class CollapseTest : MonoBehaviour
 
 
         //instantiates a new GridCell class, squared from gridsize
-        grid = new GridCell[gridSize, gridSize];
-        tempGrid = new RoadCellOccupations[gridSize,gridSize];
+        grid = new GridCell[gridWidth, gridHeight];
+        tempGrid = new RoadCellOccupations[gridWidth, gridHeight];
 
         //Instantiates every cell with a gridcell and provides value for its location in the cell and all possible varients it can be
         // each cell has its own list of possible tiles
-        for (int x = 0; x < gridSize; x++)
+        for (int x = 0; x < gridWidth; x++)
         {
-            for (int y = 0; y < gridSize; y++)
+            for (int y = 0; y < gridHeight; y++)
             {
                 grid[x, y] = new GridCell();
                 grid[x, y].gridY = y;
@@ -294,7 +296,7 @@ public class CollapseTest : MonoBehaviour
                 }
 
                 //South Tile Check
-                if (gridCell.gridY < gridSize - 1)
+                if (gridCell.gridY < gridHeight - 1)
                 {
                     bool removedTile = false;
                     bool compatible = false;
@@ -368,7 +370,7 @@ public class CollapseTest : MonoBehaviour
                 }
 
                 //east tile check
-                if (gridCell.gridX < gridSize - 1)
+                if (gridCell.gridX < gridWidth - 1)
                 {
                     bool removedTile = false;
                     bool compatible = false;
@@ -558,9 +560,9 @@ public class CollapseTest : MonoBehaviour
     public bool FindLowestCollapseValue()
     {
         lowestNumPos = int.MaxValue;
-        for (int x = 0; x < gridSize; x++)
+        for (int x = 0; x < gridWidth; x++)
         {
-            for (int y = 0; y < gridSize; y++)
+            for (int y = 0; y < gridHeight; y++)
             {
                 if (!grid[x, y].collapsed && grid[x, y].possibleTiles.Count < lowestNumPos)
                 {
@@ -588,15 +590,16 @@ public class CollapseTest : MonoBehaviour
         int[] POECoordinates = new int[2];
 
         //gets the size of a 3rd of the grid
-        int gridThrird = gridSize / 3;
+        int gridThrirdWidth = gridWidth / 3;
+        int gridThrirdHeight = gridHeight / 3;
         int buffer = 2;
 
         if (row == 2 && column == 2)
         {
             int TowerRotationVal = UnityEngine.Random.Range(1, 5);
 
-            POECoordinates[0] = UnityEngine.Random.Range(gridThrird + buffer, gridSize - gridThrird - buffer);
-            POECoordinates[1] = UnityEngine.Random.Range(gridThrird + buffer, gridSize - gridThrird - buffer);
+            POECoordinates[0] = UnityEngine.Random.Range(gridThrirdWidth + buffer, gridWidth - gridThrirdWidth - buffer);
+            POECoordinates[1] = UnityEngine.Random.Range(gridThrirdHeight + buffer, gridHeight - gridThrirdHeight - buffer);
 
             switch (TowerRotationVal)
             {
@@ -634,13 +637,13 @@ public class CollapseTest : MonoBehaviour
             switch (row)
             {
                 case 1:
-                    POECoordinates[0] = UnityEngine.Random.Range(1 , gridThrird - buffer);
+                    POECoordinates[0] = UnityEngine.Random.Range(1 , gridThrirdHeight - buffer);
                     break;
                 case 2:
-                    POECoordinates[0] = UnityEngine.Random.Range(gridThrird + 1 , gridSize - gridThrird - buffer);
+                    POECoordinates[0] = UnityEngine.Random.Range(gridThrirdHeight + 1 , gridHeight - gridThrirdHeight - buffer);
                     break;
                 case 3:
-                    POECoordinates[0] = UnityEngine.Random.Range(gridSize - gridThrird + 1 , gridSize - buffer);
+                    POECoordinates[0] = UnityEngine.Random.Range(gridHeight - gridThrirdHeight + 1 , gridHeight - buffer);
                     break;
                 default:
                     break;
@@ -648,13 +651,13 @@ public class CollapseTest : MonoBehaviour
             switch (column)
             {
                 case 1:
-                    POECoordinates[1] = UnityEngine.Random.Range(1 , gridThrird  - buffer);
+                    POECoordinates[1] = UnityEngine.Random.Range(1 , gridThrirdWidth - buffer);
                     break;
                 case 2:
-                    POECoordinates[1] = UnityEngine.Random.Range(gridThrird + 1 , gridSize - gridThrird  - buffer);
+                    POECoordinates[1] = UnityEngine.Random.Range(gridThrirdWidth + 1 , gridWidth - gridThrirdWidth - buffer);
                     break;
                 case 3:
-                    POECoordinates[1] = UnityEngine.Random.Range(gridSize - gridThrird + 1 , gridSize - buffer);
+                    POECoordinates[1] = UnityEngine.Random.Range(gridWidth - gridThrirdWidth + 1 , gridWidth - buffer);
                     break;
                 default:
                     break;
@@ -964,7 +967,7 @@ public class CollapseTest : MonoBehaviour
         switch (craterDirection)
         {
             case Direction.east:
-                if (startPoint.x + 1 < gridSize)
+                if (startPoint.x + 1 < gridWidth)
                 {
                     addedTile.x = startPoint.x + 1;
                     addedTile.y = startPoint.y;
@@ -988,7 +991,7 @@ public class CollapseTest : MonoBehaviour
                 }
                 break;
             case Direction.south:
-                if (startPoint.y + 1 < gridSize)
+                if (startPoint.y + 1 < gridHeight)
                 {
                     addedTile.x = startPoint.x;
                     addedTile.y = startPoint.y + 1;
@@ -1135,7 +1138,7 @@ public class CollapseTest : MonoBehaviour
     {
         List<Vector2Int> returnValues = new List<Vector2Int>();
         Vector2Int validNeighbour = new Vector2Int();
-        if (nodePosition.x + 1 < gridSize)
+        if (nodePosition.x + 1 < gridWidth)
         {
             if (tempGrid[nodePosition.x + 1, nodePosition.y] == RoadCellOccupations.Empty)
             {
@@ -1153,7 +1156,7 @@ public class CollapseTest : MonoBehaviour
                 returnValues.Add(validNeighbour);
             }
         }
-        if (nodePosition.y + 1 < gridSize)
+        if (nodePosition.y + 1 < gridHeight)
         {
             if (tempGrid[nodePosition.x, nodePosition.y + 1] == RoadCellOccupations.Empty)
             {
